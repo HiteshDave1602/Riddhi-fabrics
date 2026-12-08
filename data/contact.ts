@@ -23,7 +23,10 @@ export const rfq = {
   success:
     "Thank you! We've received your requirement and will get back to you shortly. For urgent orders, WhatsApp us on +91 98254 87227 or +91 93744 19111.",
   error:
-    "Sorry, your requirement could not be sent. Please try again, or WhatsApp us on +91 98254 87227 or +91 93744 19111.",
+    "Sorry, your requirement could not be sent. Please try again, or call / WhatsApp us on +91 98254 87227 or +91 93744 19111.",
+  /** Shown under the Email field: the auto-reply confirmation goes to this address. */
+  emailHint: "We'll send a confirmation of your enquiry to this address.",
+  emailInvalid: "Please enter a valid email address, e.g. name@company.com.",
   placeholders: {
     equipment: "e.g. 800 × 800 mm plates, 36 plates / 48-inch top discharge centrifuge",
     process: "Temperature, pH, product, current problem",

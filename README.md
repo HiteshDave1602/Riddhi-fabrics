@@ -58,16 +58,65 @@ Copy `.env.example` to `.env.local` and add the same variables in Vercel under P
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_GA_ID` | GA4 measurement ID. Events: `generate_lead`, `click_whatsapp`, `click_call`, `download_brochure` |
-| `RESEND_API_KEY` | Sends quote requests by email (Resend free tier: 3,000 emails/month) |
-| `RFQ_TO_EMAIL` | Where quote requests go (default `info@riddhifabrics.com`) |
-| `RFQ_FROM_EMAIL` | Sender address on the verified domain, e.g. `Riddhi Fabrics Website <website@riddhifabrics.com>` |
+| `SMTP_HOST` | SMTP server of the company mailbox, e.g. `smtpout.secureserver.net` (GoDaddy) or `smtp.office365.com` (Microsoft 365) |
+| `SMTP_PORT` | `465` (TLS) or `587` (STARTTLS). Default `465` |
+| `SMTP_SECURE` | Optional. `true` for 465, `false` for 587. Leave empty to decide from the port |
+| `SMTP_USER` | The mailbox login. Must be `info@riddhifabrics.com`, because both emails are sent from that address |
+| `SMTP_PASS` | The mailbox password (or app password) |
+| `MAIL_TO` | Where enquiries are delivered (default `info@riddhifabrics.com`; separate several addresses with commas) |
 
-### Quote form email (Resend)
-1. Create a free account at https://resend.com and add the domain `riddhifabrics.com`.
-2. In GoDaddy DNS, add the records Resend shows (SPF, DKIM and the return-path MX). Also add a DMARC record, for example `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:info@riddhifabrics.com`. These are the same records the brief asks for (§11).
-3. When Resend shows the domain as **Verified**, create an API key and set `RESEND_API_KEY`.
+## How to set up form email
 
-Without the key, local `npm run dev` prints submissions in the terminal. A production build answers with "could not be sent", so set the key before launch.
+The quote form sends email through the company's own mailbox over SMTP, using [Nodemailer](https://nodemailer.com). No third-party email service is involved. Each enquiry sends two emails, both through the same mailbox:
+
+| | Admin email | Customer auto-reply |
+|---|---|---|
+| **From** | Riddhi Fabrics Website &lt;info@riddhifabrics.com&gt; | Riddhi Fabrics &lt;info@riddhifabrics.com&gt; |
+| **To** | `MAIL_TO` | The email the customer entered (required field) |
+| **Reply-To** | The customer, so you can just press Reply | info@riddhifabrics.com |
+| **Subject** | `New enquiry: {product} - {name}, {company}`, with `[URGENT] ` in front if marked urgent | `We received your enquiry \| Riddhi Fabrics` |
+| **Content** | Every field, plus the uploaded file as an attachment | A branded thank-you with a short summary (product, equipment size, quantity, urgent), the WhatsApp numbers and the address footer. The uploaded file is **not** sent back |
+
+The admin email goes first. If it fails, the visitor sees an error asking them to call or WhatsApp. If only the auto-reply fails, the visitor still sees success, and the error appears in the Vercel function logs. The templates live in `lib/rfq-email.ts`.
+
+### 1. Find the mailbox's SMTP settings
+
+| Mailbox type (check GoDaddy → My Products) | `SMTP_HOST` | `SMTP_PORT` |
+|---|---|---|
+| GoDaddy Professional Email / Workspace Email | `smtpout.secureserver.net` | `465` |
+| Microsoft 365 from GoDaddy | `smtp.office365.com` | `587` |
+
+Use `info@riddhifabrics.com` and its password for `SMTP_USER` and `SMTP_PASS`.
+
+For **Microsoft 365**, "Authenticated SMTP" must be turned on for the mailbox: Microsoft 365 admin center → Users → Active users → the mailbox → Mail → Manage email apps. If the account uses multi-factor sign-in, you need an app password. Microsoft is phasing out password-based SMTP, so if sign-in is refused, check Microsoft's current guidance for SMTP AUTH.
+
+### 2. Set the DNS records in GoDaddy (required)
+
+Without these three records, the customer auto-reply will often land in spam, or be rejected by Gmail and Outlook. Add them in GoDaddy → Domain → **DNS** → Manage DNS:
+
+| Record | Type / name | Value |
+|---|---|---|
+| **SPF** | TXT `@` | GoDaddy Professional Email: `v=spf1 include:secureserver.net -all`<br>Microsoft 365: `v=spf1 include:spf.protection.outlook.com -all` |
+| **DKIM** | CNAME/TXT `<selector>._domainkey` | GoDaddy Professional Email: turn on DKIM for the domain in the GoDaddy Email & Office dashboard. If the DNS is hosted at GoDaddy, the record is usually added for you.<br>Microsoft 365: Microsoft Defender portal → Email authentication settings → DKIM → enable it, then add the two CNAMEs it shows (`selector1._domainkey`, `selector2._domainkey`) |
+| **DMARC** | TXT `_dmarc` | Start with `v=DMARC1; p=none; rua=mailto:info@riddhifabrics.com`. After 2–4 weeks of clean reports, change it to `p=quarantine` |
+
+- A domain can have **only one** SPF record. If a `v=spf1` TXT record already exists, merge the `include:` values into it instead of adding a second record.
+- These are the records the brief asks for (§11). DNS changes can take up to a few hours to apply.
+- **Check:** submit the form with a Gmail address, open the auto-reply, and choose ⋮ → **Show original**. SPF, DKIM and DMARC should all say **PASS**.
+
+### 3. Add the variables and deploy
+
+Add the variables in Vercel → Project → Settings → Environment Variables (and in `.env.local` for local testing), then redeploy. Vercel allows outgoing SMTP on ports 465 and 587.
+
+Without the SMTP variables, local `npm run dev` prints both emails in the terminal instead of sending them. A production build shows the visitor the "could not be sent, please call / WhatsApp" message, so set the variables before launch.
+
+### Spam protection
+
+Because the auto-reply goes to whatever address is typed in, the form is protected so that nobody can use it to send mail through the company mailbox:
+- **Honeypot:** a hidden field that bots fill in. Those submissions get a fake "success" and no email is sent.
+- **Rate limit:** at most 3 submissions per IP address, and 3 per customer email address, every 10 minutes. Further attempts get "try again in a few minutes, or call / WhatsApp". The counter is kept in memory on each server instance (no external service), so it stops bursts but is not a hard global limit.
+- **Header injection:** newlines and control characters are stripped from every single-line field (name, email, company and the rest), so nothing can add email headers. Every user value is HTML-escaped in both emails.
+- **Limited echo:** the auto-reply repeats only a short summary (equipment text is cut to 300 characters), and it carries `Auto-Submitted: auto-replied` so other autoresponders don't reply to it.
 
 **Uploads:** JPG, PNG or PDF. Photos are compressed in the browser. PDFs must be under 4 MB, because Vercel's free functions accept about 4.5 MB per request. The form tells visitors to send larger files on WhatsApp.
 
@@ -89,7 +138,9 @@ Without the key, local `npm run dev` prints submissions in the terminal. A produ
   - Pre-footer CTA band on every page except Contact.
 - **Quote form:**
   - Pre-selects the product from `?product=<slug>`. The consultation CTAs use `?product=process-consultation`.
-  - Spam honeypot, plus validation in both the browser and the server.
+  - Required email address, checked with the same rules in the browser and the server (`lib/email-validation.ts`).
+  - Sends the enquiry to the company and a branded auto-reply to the customer through the company's own SMTP mailbox (see [How to set up form email](#how-to-set-up-form-email)).
+  - Spam honeypot, a rate limit of 3 submissions per IP every 10 minutes, and header-injection protection.
 - **SEO:**
   - Per-page titles and descriptions from the brief, canonical URLs, and one H1 per page.
   - `sitemap.xml` and `robots.txt`.

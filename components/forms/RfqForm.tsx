@@ -5,6 +5,7 @@ import { extraProductOptions, productLabel, productOptionGroups, rfq } from "@/d
 import { site } from "@/data/site";
 import { track } from "@/lib/analytics";
 import { compressImage } from "@/lib/compress-image";
+import { EMAIL_MAX_LENGTH, isValidEmail } from "@/lib/email-validation";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClass } from "@/components/ui/Button";
 
@@ -26,7 +27,15 @@ export function RfqForm({ initialProduct = "" }: { initialProduct?: string }) {
   const [urgent, setUrgent] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState("");
+  const [emailError, setEmailError] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+
+  /** Same check as the server. Returns true when the address is valid. */
+  const checkEmail = (value: string) => {
+    const ok = isValidEmail(value.trim());
+    setEmailError(ok ? "" : rfq.emailInvalid);
+    return ok;
+  };
   const [error, setError] = useState("");
 
   const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -50,10 +59,18 @@ export function RfqForm({ initialProduct = "" }: { initialProduct?: string }) {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "sending") return;
+
+    const form = e.currentTarget;
+    const emailInput = form.elements.namedItem("email") as HTMLInputElement | null;
+    if (emailInput && !checkEmail(emailInput.value)) {
+      emailInput.focus();
+      return;
+    }
+
     setStatus("sending");
     setError("");
 
-    const fd = new FormData(e.currentTarget);
+    const fd = new FormData(form);
     fd.set("urgent", urgent ? "yes" : "no");
     fd.delete("file");
     if (file) {
@@ -70,9 +87,10 @@ export function RfqForm({ initialProduct = "" }: { initialProduct?: string }) {
       const res = await fetch("/api/rfq", { method: "POST", body: fd });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) {
-        // 400/413 = something the visitor can fix → show the server's message; otherwise the generic one
+        // The server's messages are written for visitors (validation, rate limit, or the
+        // phone/WhatsApp fallback when sending fails); fall back to the generic one.
         setStatus("error");
-        setError((res.status === 400 || res.status === 413) && json.error ? json.error : rfq.error);
+        setError(json.error || rfq.error);
         return;
       }
       track("generate_lead", {
@@ -138,8 +156,30 @@ export function RfqForm({ initialProduct = "" }: { initialProduct?: string }) {
           className={input}
         />
       </Field>
-      <Field label="Email" htmlFor={f("email")}>
-        <input id={f("email")} name="email" type="email" autoComplete="email" maxLength={150} className={input} />
+      <Field label="Email" htmlFor={f("email")} required>
+        <input
+          id={f("email")}
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          spellCheck={false}
+          maxLength={EMAIL_MAX_LENGTH}
+          aria-invalid={emailError ? true : undefined}
+          aria-describedby={emailError ? `${f("email-hint")} ${f("email-error")}` : f("email-hint")}
+          onBlur={(e) => e.target.value.trim() && checkEmail(e.target.value)}
+          onChange={() => emailError && setEmailError("")}
+          className={`${input} ${emailError ? "border-[#C2593F]" : ""}`}
+        />
+        <p id={f("email-hint")} className="mt-1.5 text-xs text-grey">
+          {rfq.emailHint}
+        </p>
+        {emailError && (
+          <p id={f("email-error")} role="alert" className="mt-1 text-sm text-[#C2593F]">
+            {emailError}
+          </p>
+        )}
       </Field>
       <Field label="City / Industrial area" htmlFor={f("city")}>
         <input id={f("city")} name="city" type="text" autoComplete="address-level2" maxLength={120} className={input} />
