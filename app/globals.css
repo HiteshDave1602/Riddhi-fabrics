@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Riddhi Fabrics design tokens
+   Brief §0.2 + business-card look (dark panels, light tint, weave motif)
+   ------------------------------------------------------------------ */
+@theme {
+  /* Brand */
+  --color-forest: #073f20; /* dark panels: hero, CTA band, footer */
+  --color-brand: #0b4f2c; /* primary deep green */
+  --color-brand-700: #0e5d34; /* hover on brand */
+  --color-leaf: #5baa3c; /* secondary leaf green, accent lines */
+  --color-leaf-600: #357321; /* leaf for small text on light backgrounds (≥4.8:1 on white, off-white, tint) */
+  --color-leaf-300: #8bcb6e; /* leaf for small text on the dark panels (≥5:1 on #073F20) */
+  --color-ink: #062a15; /* text on leaf-green buttons (5.4:1) */
+
+  /* Neutrals */
+  --color-charcoal: #1f2a24;
+  --color-grey: #5f6368;
+  --color-offwhite: #f6f9f5;
+  --color-tint: #e6ece8;
+  --color-line: #d5ddd7; /* hairlines on light backgrounds */
+
+  /* WhatsApp */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #0b6b37;
+
+  /* Type */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius echoing the logo's rounded bars */
+  --radius-bar: 999px;
+  --radius-card: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(7 63 32 / 0.06), 0 8px 24px -12px rgb(7 63 32 / 0.18);
+  --shadow-float: 0 10px 30px -10px rgb(7 63 32 / 0.45);
+
+  --animate-pop: pop 160ms ease-out;
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* keep anchored sections clear of the sticky header */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-charcoal antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-balance text-charcoal;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-leaf);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Thin leaf-green accent rule with end dots, as in the logo */
+  .accent-rule {
+    @apply relative inline-block h-px w-14 bg-leaf;
+  }
+  .accent-rule::before,
+  .accent-rule::after {
+    content: "";
+    @apply absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-leaf;
+  }
+  .accent-rule::before {
+    left: -2px;
+  }
+  .accent-rule::after {
+    right: -2px;
+  }
+
+  /* Eyebrow label */
+  .eyebrow {
+    @apply font-heading text-xs font-semibold tracking-[0.18em] uppercase;
+  }
+
+  /* Long-form body copy */
+  .prose-body p + p {
+    @apply mt-4;
+  }
+}
+
+@utility container-site {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+}

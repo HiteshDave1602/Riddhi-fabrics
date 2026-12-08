@@ -1,0 +1,107 @@
+{
+  "factory/gallery-1": {
+    "src": "/images/factory/gallery-1.webp",
+    "width": 1600,
+    "height": 1200
+  },
+  "factory/gallery-2": {
+    "src": "/images/factory/gallery-2.webp",
+    "width": 1000,
+    "height": 750
+  },
+  "factory/gallery-3": {
+    "src": "/images/factory/gallery-3.webp",
+    "width": 1000,
+    "height": 750
+  },
+  "factory/gallery-4": {
+    "src": "/images/factory/gallery-4.webp",
+    "width": 1000,
+    "height": 750
+  },
+  "factory/gallery-5": {
+    "src": "/images/factory/gallery-5.webp",
+    "width": 1000,
+    "height": 750
+  },
+  "factory/gallery-6": {
+    "src": "/images/factory/gallery-6.webp",
+    "width": 1000,
+    "height": 750
+  },
+  "factory/gallery-7": {
+    "src": "/images/factory/gallery-7.webp",
+    "width": 1000,
+    "height": 750
+  },
+  "factory/gallery-8": {
+    "src": "/images/factory/gallery-8.webp",
+    "width": 1800,
+    "height": 675
+  },
+  "factory/hero": {
+    "src": "/images/factory/hero.webp",
+    "width": 2400,
+    "height": 1350
+  },
+  "factory/process-cutting": {
+    "src": "/images/factory/process-cutting.webp",
+    "width": 1400,
+    "height": 1050
+  },
+  "factory/process-stitching": {
+    "src": "/images/factory/process-stitching.webp",
+    "width": 1400,
+    "height": 1050
+  },
+  "factory/why-riddhi": {
+    "src": "/images/factory/why-riddhi.webp",
+    "width": 1400,
+    "height": 1400
+  },
+  "people/bhavin-naik": {
+    "src": "/images/people/bhavin-naik.jpg",
+    "width": 900,
+    "height": 1200
+  },
+  "people/harshad-naik": {
+    "src": "/images/people/harshad-naik.jpg",
+    "width": 900,
+    "height": 1200
+  },
+  "products/01-nutsche-filter-bags": {
+    "src": "/images/products/01-nutsche-filter-bags.webp",
+    "width": 1164,
+    "height": 1167
+  },
+  "products/02-pp-nylon-filter-bags-1": {
+    "src": "/images/products/02-pp-nylon-filter-bags-1.webp",
+    "width": 1200,
+    "height": 1094
+  },
+  "products/05-fbd-bags": {
+    "src": "/images/products/05-fbd-bags.webp",
+    "width": 1193,
+    "height": 995
+  },
+  "products/08-glass-fiber-filter-bags": {
+    "src": "/images/products/08-glass-fiber-filter-bags.webp",
+    "width": 1200,
+    "height": 1157
+  },
+  "products/13-lint-free-cloths": {
+    "src": "/images/products/13-lint-free-cloths.webp",
+    "width": 1162,
+    "height": 980
+  },
+  "products/14-filter-press-cloth": {
+    "src": "/images/products/14-filter-press-cloth.webp",
+    "width": 1200,
+    "height": 917
+  },
+  "products/27-bottom-discharge-centrifuge-bags": {
+    "src": "/images/products/27-bottom-discharge-centrifuge-bags.webp",
+    "width": 1034,
+    "height": 1200
+  }
+}
