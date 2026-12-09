@@ -11,7 +11,7 @@ export const homeSeo: SeoMeta = {
 export const hero = {
   eyebrow: "INDUSTRIAL FILTRATION SOLUTIONS · GIDC VAPI · SINCE 1985",
   h1: "Filter Fabrics Made for Your Process. Delivered at Speed.",
-  sub: "Custom filter bags and filter cloth for chemical, pharma and effluent treatment plants, backed by 40 years of filtration experience. No minimum order. Urgent orders delivered in as little as 2–3 days.",
+  sub: "Custom filter bags and filter cloth for chemical, pharma and effluent treatment plants, backed by 41 years of filtration experience. No minimum order. Urgent orders delivered in as little as 2–3 days.",
   imageAlt: "Filter fabric on the cutting floor at the Riddhi Fabrics unit, GIDC Vapi",
 };
 
@@ -81,7 +81,7 @@ export const whyRiddhi = {
   points: [
     {
       lead: "Speed you can count on.",
-      text: "With 40 years in Vapi's market, we know where to source and how to deliver. Urgent orders in as little as 2–3 days.",
+      text: "With 41 years in Vapi's market, we know where to source and how to deliver. Urgent orders in as little as 2–3 days.",
     },
     { lead: "No minimum order quantity.", text: "Need one replacement bag for a breakdown? We'll make it." },
     {
