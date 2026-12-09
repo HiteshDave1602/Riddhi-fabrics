@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { mainNav } from "@/data/nav";
 import { site, RFQ_PATH } from "@/data/site";
 import { Icon } from "@/components/ui/Icon";
@@ -17,7 +17,24 @@ function isActive(pathname: string, href: string) {
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef<HTMLLIElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+
+  /** Close the desktop dropdown and drop focus so it can't be held open by focus-within. */
+  const closeProducts = useCallback(() => {
+    setProductsOpen(false);
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && dropdownRef.current?.contains(active)) active.blur();
+  }, []);
+
+  const closeAll = useCallback(() => {
+    closeMenu();
+    closeProducts();
+  }, [closeMenu, closeProducts]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -26,11 +43,58 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock page scroll while the mobile menu is open
+  // Close every menu whenever the route changes (state reset during render, per React's
+  // "adjusting state when a prop changes" pattern – a setState-in-useEffect fails lint here)
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setMenuOpen(false);
+    setProductsOpen(false);
+  }
+
+  // Desktop dropdown: close on Escape and on a click outside it
   useEffect(() => {
-    document.documentElement.style.overflow = menuOpen ? "hidden" : "";
+    if (!productsOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) setProductsOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setProductsOpen(false);
+      // keep keyboard users on the "Products" trigger
+      if (dropdownRef.current?.contains(document.activeElement)) dropdownRef.current.querySelector<HTMLElement>("a")?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.documentElement.style.overflow = "";
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [productsOpen]);
+
+  // Mobile menu: lock page scroll while open, close on Escape, close if the viewport grows to desktop
+  useEffect(() => {
+    if (!menuOpen) return;
+    const html = document.documentElement;
+    const body = document.body;
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const desktop = window.matchMedia("(min-width: 80rem)"); // Tailwind xl, where the mobile menu is hidden
+    const onDesktop = () => desktop.matches && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onDesktop);
+
+    return () => {
+      html.style.overflow = "";
+      body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
     };
   }, [menuOpen]);
 
@@ -42,7 +106,7 @@ export function Header() {
         }`}
       >
         <div className="container-site flex h-[4.25rem] items-center justify-between gap-6 lg:h-20">
-          <Link href="/" className="shrink-0" aria-label={`${site.name} – home`}>
+          <Link href="/" onClick={closeAll} className="shrink-0" aria-label={`${site.name} – home`}>
             <Image
               src="/images/brand/logo-header.png"
               alt={`${site.name} – ${site.tagline}`}
@@ -59,27 +123,50 @@ export function Header() {
             <ul className="flex items-center gap-1 xl:gap-2">
               {mainNav.map((item) =>
                 item.children ? (
-                  <li key={item.href} className="group relative">
+                  <li
+                    key={item.href}
+                    ref={dropdownRef}
+                    className="group relative"
+                    onMouseEnter={() => setProductsOpen(true)}
+                    onMouseLeave={() => setProductsOpen(false)}
+                    onFocus={(e) => {
+                      // open when keyboard focus enters from outside (not when it moves within)
+                      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setProductsOpen(true);
+                    }}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setProductsOpen(false);
+                    }}
+                  >
                     <Link
                       href={item.href}
                       aria-haspopup="true"
+                      aria-expanded={productsOpen}
+                      onClick={closeAll}
+                      onKeyDown={(e) => {
+                        if (e.key === "ArrowDown") {
+                          e.preventDefault();
+                          setProductsOpen(true);
+                        }
+                      }}
                       className={`flex items-center gap-1 rounded-full px-3 py-2 text-[0.94rem] font-medium whitespace-nowrap transition-colors ${
                         isActive(pathname, item.href) ? "text-brand" : "text-charcoal hover:text-brand"
                       }`}
                     >
                       {item.label}
-                      <Icon
-                        name="chevron-down"
-                        className="size-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
-                      />
+                      <Icon name="chevron-down" className={`size-4 transition-transform ${productsOpen ? "rotate-180" : ""}`} />
                     </Link>
-                    <div className="invisible absolute top-full left-1/2 w-72 -translate-x-1/2 pt-3 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    <div
+                      className={`absolute top-full left-1/2 w-72 -translate-x-1/2 pt-3 transition-all duration-150 ${
+                        productsOpen ? "visible opacity-100" : "invisible opacity-0"
+                      }`}
+                    >
                       <div className="overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-card">
                         <ul>
                           {item.children.map((c) => (
                             <li key={c.href}>
                               <Link
                                 href={c.href}
+                                onClick={closeAll}
                                 className={`flex items-center justify-between rounded-xl px-4 py-2.5 text-sm transition-colors hover:bg-offwhite hover:text-brand ${
                                   isActive(pathname, c.href) ? "bg-offwhite text-brand" : "text-charcoal"
                                 }`}
@@ -91,7 +178,7 @@ export function Header() {
                           ))}
                         </ul>
                         <div className="mt-1 border-t border-line px-4 pt-3 pb-2">
-                          <BrochureButton variant="link" />
+                          <BrochureButton variant="link" onClick={closeAll} />
                         </div>
                       </div>
                     </div>
@@ -100,6 +187,7 @@ export function Header() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      onClick={closeAll}
                       aria-current={isActive(pathname, item.href) ? "page" : undefined}
                       className={`relative rounded-full px-3 py-2 text-[0.94rem] font-medium whitespace-nowrap transition-colors ${
                         isActive(pathname, item.href) ? "text-brand" : "text-charcoal hover:text-brand"
@@ -117,10 +205,11 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link href={RFQ_PATH} className={buttonClass("primary", "sm", "max-sm:hidden lg:h-11 lg:px-6")}>
+            <Link href={RFQ_PATH} onClick={closeAll} className={buttonClass("primary", "sm", "max-sm:hidden lg:h-11 lg:px-6")}>
               Request a Quote
             </Link>
             <button
+              ref={menuButtonRef}
               type="button"
               className="inline-flex size-11 items-center justify-center rounded-full text-brand hover:bg-offwhite xl:hidden"
               aria-expanded={menuOpen}
@@ -146,7 +235,7 @@ export function Header() {
               <li key={item.href} className="py-1">
                 <Link
                   href={item.href}
-                  onNavigate={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                   className={`flex items-center justify-between py-3 font-heading text-lg font-medium ${
                     isActive(pathname, item.href) ? "text-brand" : "text-charcoal"
                   }`}
@@ -160,7 +249,7 @@ export function Header() {
                       <li key={c.href}>
                         <Link
                           href={c.href}
-                          onNavigate={() => setMenuOpen(false)}
+                          onClick={closeMenu}
                           className={`block py-1.5 text-[0.95rem] ${isActive(pathname, c.href) ? "text-brand" : "text-grey"}`}
                         >
                           {c.label}
@@ -168,14 +257,14 @@ export function Header() {
                       </li>
                     ))}
                     <li className="pt-1">
-                      <BrochureButton variant="link" />
+                      <BrochureButton variant="link" onClick={closeMenu} />
                     </li>
                   </ul>
                 )}
               </li>
             ))}
           </ul>
-          <Link href={RFQ_PATH} onNavigate={() => setMenuOpen(false)} className={buttonClass("primary", "lg", "mt-6 w-full")}>
+          <Link href={RFQ_PATH} onClick={closeMenu} className={buttonClass("primary", "lg", "mt-6 w-full")}>
             Request a Quote
           </Link>
         </nav>

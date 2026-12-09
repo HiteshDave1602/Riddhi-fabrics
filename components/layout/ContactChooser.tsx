@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { Icon } from "@/components/ui/Icon";
@@ -34,6 +35,14 @@ export function ContactChooser({
 
   // Always start closed if this component is hidden and shown again (e.g. React Activity)
   useLayoutEffect(() => () => setOpen(false), []);
+
+  // Close on route change (the footer / floating buttons persist across pages)
+  const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     if (!open) return;

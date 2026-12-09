@@ -4,6 +4,7 @@ import { factorySlots, getImage } from "@/lib/images";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
+import { WovenPattern } from "@/components/ui/WovenPattern";
 import { Gallery } from "@/components/media/Gallery";
 import { SmartImage } from "@/components/media/SmartImage";
 
@@ -20,11 +21,25 @@ export default function AboutPage() {
       <PageHeader title={about.h1} crumbs={[{ label: "About Us" }]} />
 
       {/* 2.1 Our story */}
-      <Section tone="white">
+      <Section tone="offwhite">
+        {/* Decorative background: fine cloth weave, woven-bar motif, soft leaf glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(0deg, rgb(11 79 44 / 0.045) 0 1px, transparent 1px 7px), repeating-linear-gradient(90deg, rgb(11 79 44 / 0.045) 0 1px, transparent 1px 7px)",
+            maskImage: "radial-gradient(ellipse 70% 80% at 15% 40%, #000 0%, transparent 75%)",
+            WebkitMaskImage: "radial-gradient(ellipse 70% 80% at 15% 40%, #000 0%, transparent 75%)",
+          }}
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[32rem] rounded-full bg-leaf/10 blur-3xl" />
+        <WovenPattern tone="light" cols={4} rows={4} className="absolute -bottom-24 -left-28 -z-10 w-[22rem] sm:w-[28rem]" />
+
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
           <div>
             <SectionHeading title={story.title} />
-            <span aria-hidden="true" className="mt-8 block font-heading text-6xl font-bold text-tint before:content-['1986'] sm:text-7xl" />
+            <span aria-hidden="true" className="mt-8 block font-heading text-6xl font-bold text-brand/25 before:content-['1986'] sm:text-7xl" />
           </div>
           <div className="prose-body text-base leading-relaxed text-grey sm:text-lg">
             {story.paragraphs.map((p) => (

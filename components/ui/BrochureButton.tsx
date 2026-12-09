@@ -11,7 +11,16 @@ type Variant = "outline" | "outline-light" | "secondary" | "link" | "link-light"
  * Brochure download (brief §9). Until `site.brochure.available` is true it renders
  * a non-clickable "Brochure coming soon" label – never a link to a missing file.
  */
-export function BrochureButton({ variant = "outline", className = "" }: { variant?: Variant; className?: string }) {
+export function BrochureButton({
+  variant = "outline",
+  className = "",
+  onClick,
+}: {
+  variant?: Variant;
+  className?: string;
+  /** Extra click handler, e.g. to close the menu the button sits in */
+  onClick?: () => void;
+}) {
   const { available, href, fileName } = site.brochure;
   const isLink = variant === "link" || variant === "link-light";
   const cls = isLink
@@ -28,7 +37,15 @@ export function BrochureButton({ variant = "outline", className = "" }: { varian
   }
 
   return (
-    <a href={href} download={fileName} className={cls} onClick={() => track("download_brochure", { file_name: fileName })}>
+    <a
+      href={href}
+      download={fileName}
+      className={cls}
+      onClick={() => {
+        track("download_brochure", { file_name: fileName });
+        onClick?.();
+      }}
+    >
       <Icon name="download" className={isLink ? "size-4" : "size-5"} />
       Download Brochure
     </a>

@@ -116,10 +116,21 @@ export function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/10">
-        <div className="container-site flex flex-col gap-2 py-6 text-xs text-offwhite/60 sm:text-[0.8rem] lg:flex-row lg:items-center lg:justify-between">
+        <div className="container-site flex flex-col items-center gap-2 py-6 text-center text-xs text-offwhite/60 sm:text-[0.8rem] lg:flex-row lg:items-center lg:justify-between lg:text-left">
           <p>{site.footer.copyright}</p>
           <p>GSTIN: {site.gstin}</p>
-          <p>{site.footer.credit}</p>
+          <p>
+            {site.footer.credit.prefix}{" "}
+            <a
+              href={site.footer.credit.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm font-semibold text-offwhite/80 underline-offset-4 transition-colors hover:text-white hover:underline hover:decoration-leaf focus-visible:text-white focus-visible:underline focus-visible:decoration-leaf"
+            >
+              {site.footer.credit.name}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
         </div>
       </div>
     </footer>

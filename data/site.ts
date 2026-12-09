@@ -80,7 +80,12 @@ export const site = {
   footer: {
     about: "Custom filter bags and filter cloth for process industries. Made in GIDC Vapi since 1986.",
     copyright: "© 2026 Riddhi Fabrics. All rights reserved.",
-    credit: "Website by Two Rabbits Marketing LLP",
+    /** Bottom-bar website credit: renders as "{prefix} {name}", with {name} linking to {url} (new tab). */
+    credit: {
+      prefix: "Website by",
+      name: "Vrattiks",
+      url: "https://vrattiks.io",
+    },
   },
 
   /** Pre-footer CTA band (brief §0.4) */
