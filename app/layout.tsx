@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { OutboundTracker } from "@/components/layout/OutboundTracker";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { localBusinessSchema } from "@/lib/schema";
 
@@ -42,8 +43,12 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${poppins.variable}`}>
+    // data-scroll-behavior="smooth": Next 16 only turns off the CSS smooth scrolling (globals.css)
+    // during route changes when this is present – without it, each new page opened at the old
+    // scroll position and slowly animated up, stopping half-way if anything interrupted it.
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${inter.variable} ${poppins.variable}`}>
       <body className="flex min-h-dvh flex-col">
+        <ScrollToTop />
         <JsonLd data={localBusinessSchema()} />
         <a
           href="#main"

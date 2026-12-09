@@ -88,7 +88,7 @@ export default function ContactPage() {
           </div>
 
           {/* 8.2 RFQ form */}
-          <div id="rfq" className="scroll-mt-24 rounded-[var(--radius-card)] border border-line bg-white p-6 shadow-card sm:p-8 lg:p-10">
+          <div id="rfq" className="rounded-[var(--radius-card)] border border-line bg-white p-6 shadow-card sm:p-8 lg:p-10">
             <h2 className="text-2xl font-semibold sm:text-3xl">{rfq.title}</h2>
             <span className="accent-rule mt-4 mb-6 block" aria-hidden="true" />
             <Suspense fallback={<RfqForm />}>

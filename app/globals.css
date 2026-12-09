@@ -52,7 +52,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* keep anchored sections clear of the sticky header */
+    /* keep anchored sections (and keyboard focus) clear of the sticky header.
+       This adds to an element's own scroll-margin-top, so anchors only set the
+       extra they need on top of it (e.g. the sticky product tabs). */
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }

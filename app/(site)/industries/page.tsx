@@ -21,7 +21,7 @@ export default function IndustriesPage() {
             <li
               key={ind.slug}
               id={ind.slug}
-              className="flex scroll-mt-28 flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition-shadow target:border-leaf target:shadow-card sm:p-8"
+              className="flex scroll-mt-4 flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition-shadow target:border-leaf target:shadow-card sm:p-8"
             >
               <div className="flex items-center gap-4">
                 <span className="inline-flex size-13 shrink-0 items-center justify-center rounded-2xl bg-brand text-white">

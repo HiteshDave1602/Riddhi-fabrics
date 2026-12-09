@@ -16,7 +16,7 @@ export function ProductSection({ product, priority = false }: { product: Product
   const keyHref = product.keyPage ? `/products/${product.category}/${product.slug}` : null;
 
   return (
-    <article id={product.slug} aria-labelledby={`${product.slug}-title`} className="scroll-mt-40 py-12 first:pt-0 last:pb-0 sm:py-16">
+    <article id={product.slug} aria-labelledby={`${product.slug}-title`} className="scroll-mt-16 py-12 first:pt-0 last:pb-0 sm:py-16">
       <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12 lg:gap-16">
         <div className="md:sticky md:top-44 md:self-start">
           <SmartImage
