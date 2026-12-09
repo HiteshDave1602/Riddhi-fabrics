@@ -23,7 +23,7 @@ export const industriesSeo: SeoMeta = {
 export const industriesPage = {
   h1: "Filtration for the Industries That Run Gujarat",
   intro:
-    "Since 1986, we've supplied filter media to the process industries around Vapi and across Gujarat. Each industry filters differently, so we start by understanding yours.",
+    "Since 1985, we've supplied filter media to the process industries around Vapi and across Gujarat. Each industry filters differently, so we start by understanding yours.",
   cta: { label: "Tell Us About Your Process", href: "/contact#rfq" },
 };
 

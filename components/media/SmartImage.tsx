@@ -34,7 +34,8 @@ export function SmartImage({
 }: {
   imageKey: string;
   alt: string;
-  ratio?: Ratio;
+  /** "auto" = the photo's own aspect ratio, so nothing is cropped */
+  ratio?: Ratio | "auto";
   fit?: "contain" | "cover";
   sizes?: string;
   priority?: boolean;
@@ -43,9 +44,13 @@ export function SmartImage({
   placeholderLabel?: string;
 }) {
   const img = getImage(imageKey);
+  const auto = ratio === "auto";
 
   return (
-    <div className={`relative overflow-hidden bg-offwhite ${ratioClass[ratio]} ${className}`}>
+    <div
+      className={`relative overflow-hidden bg-offwhite ${auto ? (img ? "" : ratioClass["3/4"]) : ratioClass[ratio]} ${className}`}
+      style={auto && img ? { aspectRatio: `${img.width} / ${img.height}` } : undefined}
+    >
       {img ? (
         <Image
           src={img.src}

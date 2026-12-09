@@ -14,11 +14,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "How fast can you deliver?",
-    a: "Urgent orders can be delivered in as little as 4–5 days. Standard timelines depend on the product, fabric and quantity, and we'll confirm them with your quote.",
+    a: "Urgent orders can be delivered in as little as 2–3 days. Standard timelines depend on the product, fabric and quantity, and we'll confirm them with your quote.",
   },
   {
     q: "Do you manufacture the fabric?",
-    a: "We source quality raw filter fabrics and do all cutting, stitching and welding in-house at our Vapi unit. This lets us choose the best fabric for each process rather than being limited to one mill's range.",
+    a: "We source quality raw filter fabrics and do all cutting and stitching in-house at our Vapi unit. This lets us choose the best fabric for each process rather than being limited to one mill's range.",
   },
   {
     q: "Can you visit our plant?",

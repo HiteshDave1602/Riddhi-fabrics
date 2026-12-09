@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   // Each page sets its own title + description from the brief; these are fallbacks.
   title: "Filter Bag & Filter Cloth Manufacturer in Vapi, Gujarat | Riddhi Fabrics",
   description:
-    "Custom filter press cloth, centrifuge bags, Nutsche bags, FBD bags and dust collector bags, made in Vapi since 1986. No minimum order. Urgent delivery in 4–5 days.",
+    "Custom filter press cloth, centrifuge bags, Nutsche bags, FBD bags and dust collector bags, made in Vapi since 1985. No minimum order. Urgent delivery in 2–3 days.",
   applicationName: site.name,
   formatDetection: { telephone: false },
 };

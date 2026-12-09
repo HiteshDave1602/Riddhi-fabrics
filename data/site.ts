@@ -20,7 +20,7 @@ export const site = {
   url: "https://riddhifabrics.com",
   tagline: "Industrial Filtration Solutions",
   brandLine: "Right Fabric. Right Fit. Right on Time.",
-  foundingYear: 1986,
+  foundingYear: 1985,
   founder: "Mr. Harshad Naik",
   md: "Mr. Bhavin Naik",
   teamSize: 25,
@@ -78,7 +78,7 @@ export const site = {
   },
 
   footer: {
-    about: "Custom filter bags and filter cloth for process industries. Made in GIDC Vapi since 1986.",
+    about: "Custom filter bags and filter cloth for process industries. Made in GIDC Vapi since 1985.",
     copyright: "© 2026 Riddhi Fabrics. All rights reserved.",
     /** Bottom-bar website credit: renders as "{prefix} {name}", with {name} linking to {url} (new tab). */
     credit: {

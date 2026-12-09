@@ -6,7 +6,7 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
 import { WovenPattern } from "@/components/ui/WovenPattern";
 import { Gallery } from "@/components/media/Gallery";
-import { SmartImage } from "@/components/media/SmartImage";
+import Image from "next/image";
 
 export const metadata = pageMetadata(aboutSeo, "/about");
 
@@ -39,7 +39,7 @@ export default function AboutPage() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
           <div>
             <SectionHeading title={story.title} />
-            <span aria-hidden="true" className="mt-8 block font-heading text-6xl font-bold text-brand/25 before:content-['1986'] sm:text-7xl" />
+            <span aria-hidden="true" className="mt-8 block font-heading text-6xl font-bold text-brand/25 before:content-['1985'] sm:text-7xl" />
           </div>
           <div className="prose-body text-base leading-relaxed text-grey sm:text-lg">
             {story.paragraphs.map((p) => (
@@ -52,7 +52,7 @@ export default function AboutPage() {
       {/* 2.2 What we do */}
       <Section tone="tint">
         <SectionHeading title={whatWeDo.title} intro={whatWeDo.lead} />
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+        <ul className="mt-10 grid gap-5 md:grid-cols-2">
           {whatWeDo.items.map((it) => (
             <li key={it.title} className="rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-7">
               <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-brand text-white">
@@ -71,26 +71,32 @@ export default function AboutPage() {
       {/* 2.3 Leadership */}
       <Section tone="white">
         <SectionHeading title={leadership.title} />
-        <ul className="mt-10 grid gap-6 md:grid-cols-2">
-          {leadership.people.map((p) => (
-            <li key={p.name} className="flex flex-col gap-6 rounded-[var(--radius-card)] border border-line bg-offwhite p-6 sm:flex-row sm:p-8 md:flex-col lg:flex-row">
-              {showPortraits && (
-                <SmartImage
-                  imageKey={p.imageKey}
-                  alt={`${p.name}, ${p.role}, Riddhi Fabrics`}
-                  ratio="3/4"
-                  fit="cover"
-                  sizes="(min-width: 1024px) 208px, 176px"
-                  className="w-40 shrink-0 self-start rounded-2xl sm:w-44 lg:w-52"
-                />
+        <ul className="mt-10 grid items-stretch gap-6 md:grid-cols-2">
+          {leadership.people.map((p) => {
+            const portrait = getImage(p.imageKey);
+            return (
+            <li key={p.name} className="flex h-full flex-col items-start gap-6 rounded-[var(--radius-card)] border border-line bg-offwhite p-6 sm:flex-row sm:p-8 md:flex-col xl:flex-row">
+              {showPortraits && portrait && (
+                // Identical 4:5 frame for every portrait: 320px max (mobile, centred),
+                // 220px (tablet), 280 × 350px (desktop). Cropped from the top so faces stay in.
+                <div className="relative mx-auto aspect-[4/5] w-full max-w-[320px] shrink-0 overflow-hidden rounded-2xl bg-offwhite sm:mx-0 sm:w-[220px] lg:w-[280px]">
+                  <Image
+                    src={portrait.src}
+                    alt={`${p.name}, ${p.role}, Riddhi Fabrics`}
+                    fill
+                    sizes="(min-width: 1024px) 280px, (min-width: 640px) 220px, 320px"
+                    className="object-cover object-top"
+                  />
+                </div>
               )}
-              <div>
+              <div className="w-full min-w-0 flex-1">
                 <h3 className="text-xl font-semibold">{p.name}</h3>
                 <p className="mt-1 font-heading text-sm font-semibold tracking-wide text-leaf-600 uppercase">{p.role}</p>
                 <p className="mt-4 leading-relaxed text-grey">{p.text}</p>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </Section>
 

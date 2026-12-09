@@ -18,7 +18,7 @@ export const products: Product[] = [
       "Made to your plate's exact dimensions and feed-hole positions, our filter press cloth separates solids from liquids cleanly and releases the cake easily, cycle after cycle.",
     usedIn:
       "plate-and-frame, recessed chamber and membrane filter presses in chemical, dye and pigment, pharmaceutical and edible oil plants, and for sludge dewatering in ETP, CETP and WTP, including biomass sludge.",
-    options: ["stitched or welded edges", "feed holes and corner holes to your plate drawing", "all standard and custom plate sizes"],
+    options: ["stitched edges", "feed holes and corner holes to your plate drawing", "all standard and custom plate sizes"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "Cotton", "PTFE"] },
     quoteItem: "plate size, number of plates and filter press make",
     images: ["14-filter-press-cloth"],
@@ -382,7 +382,7 @@ export const productsOverview = {
   },
   h1: "Filter Media, Made to Measure",
   intro:
-    "Every product is cut, stitched and welded at our Vapi unit to your equipment's dimensions, in the fabric your process needs. No minimum order quantity.",
+    "Every product is cut and stitched at our Vapi unit to your equipment's dimensions, in the fabric your process needs. No minimum order quantity.",
   materials: ["Polypropylene (PP)", "Polyester", "Nylon", "Cotton", "PTFE", "Glass Fiber", "Anti-static fabrics"],
   fabricGuideLink: { label: "Not sure which fabric? See our Fabric Guide →", href: "/fabric-guide" },
 };

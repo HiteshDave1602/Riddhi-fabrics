@@ -27,7 +27,7 @@ export const categories: Category[] = [
     seo: {
       title: "Centrifuge Filter Bag Manufacturer in Vapi, Gujarat | Riddhi Fabrics",
       description:
-        "Top discharge, bottom discharge, bag-lifting and peeler centrifuge bags made to your basket size, for chemical and pharma plants. Urgent orders in 4–5 days.",
+        "Top discharge, bottom discharge, bag-lifting and peeler centrifuge bags made to your basket size, for chemical and pharma plants. Urgent orders in 2–3 days.",
     },
   },
   {
