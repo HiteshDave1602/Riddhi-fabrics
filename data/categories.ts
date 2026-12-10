@@ -5,7 +5,7 @@ export const categories: Category[] = [
   {
     slug: "filter-press-cloth",
     name: "Filter Press Cloth",
-    cardLine: "Standard and butterfly cloth for every type of filter press",
+    cardLine: "Standard, butterfly and zero leakage cloth for every type of filter press",
     cardImage: "14-filter-press-cloth",
     h1: "Filter Press Cloth",
     intro:
@@ -13,7 +13,7 @@ export const categories: Category[] = [
     seo: {
       title: "Filter Press Cloth Manufacturer in Vapi | Standard & Butterfly Cloth | Riddhi Fabrics",
       description:
-        "Custom filter press cloth and butterfly filter press cloth for plate-and-frame, recessed and membrane filter presses. For chemical, pharma, dye and ETP sludge.",
+        "Custom filter press cloth, butterfly and zero leakage filter press cloth for plate-and-frame, recessed and membrane filter presses. For chemical, pharma, dye and ETP sludge.",
     },
   },
   {
@@ -75,7 +75,7 @@ export const categories: Category[] = [
   {
     slug: "allied-products",
     name: "Allied Products",
-    cardLine: "Cartridge filters and lint-free cloths",
+    cardLine: "Cartridge filters, lint-free cloths, HDPE filter cloth and bolting cloth",
     cardImage: "19-pp-woven-cartridge-filters-1",
     h1: "Allied Products",
     intro:
@@ -83,7 +83,7 @@ export const categories: Category[] = [
     seo: {
       title: "PP Cartridge Filters & Lint-Free Cloths | Riddhi Fabrics Vapi",
       description:
-        "PP pleated and PP woven cartridge filters and lint-free cloths, supplied alongside our filter bags and cloth.",
+        "PP pleated and PP woven cartridge filters, lint-free cloths, HDPE filter cloth and bolting cloth, supplied alongside our filter bags and cloth.",
     },
   },
 ];

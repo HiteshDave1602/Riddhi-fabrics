@@ -35,6 +35,16 @@ export const products: Product[] = [
     quoteItem: "plate size and centre feed hole diameter",
     images: ["15-butterfly-filter-press-cloth"],
   },
+  {
+    slug: "zero-leakage-filter-press-cloth",
+    category: "filter-press-cloth",
+    name: "Zero Leakage Filter Press Cloth",
+    description:
+      "Designed with a tight sealed border, our Zero Leakage Filter Press Cloths stop liquid and slurry drips during pressing. Made from strong Polypropylene, Polyester, and Nylon fabrics, they give cleaner output, prevent spills, and release cake easily. Custom-cut to your plate size, they're great for chemical, pharma, dye, pigment, and ETP plants.",
+    materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon"] },
+    quoteItem: "size and quantity",
+    images: ["zero-leakage-filter-press-cloth"],
+  },
 
   /* ---------------- 5.2 Centrifuge Bags ---------------- */
   {
@@ -352,6 +362,26 @@ export const products: Product[] = [
     quoteItem: "size and quantity",
     images: ["13-lint-free-cloths"],
   },
+  {
+    slug: "hdpe-filter-cloth",
+    category: "allied-products",
+    name: "HDPE Filter Cloth",
+    description:
+      "Woven from strong high-density polyethylene yarn, our HDPE Filter Cloth separates solids from liquids cleanly with uniform mesh openings and steady flow rates. Best suited for filtering crystalline materials, its smooth surface releases crystals easily without clogging, while resisting acids, alkalis, and tearing. Available in rolls or custom-cut sizes across various mesh ratings, it's ideal for fertilizer, chemical, sugar, salt, and water treatment plants.",
+    materials: { label: "Fabric options", items: ["HDPE"] },
+    quoteItem: "size and quantity",
+    images: ["hdpe-filter-cloth"],
+  },
+  {
+    slug: "bolting-cloth",
+    category: "allied-products",
+    name: "Bolting Cloth",
+    description:
+      "Woven with uniform, precise mesh openings, our Bolting Cloth separates powders and liquids cleanly by exact particle size. Made from strong, flexible Nylon and Polyester monofilament yarns, it resists wear, moisture, and stretching during high-speed sifting and straining. Available in rolls or custom-cut sizes across wide micron and mesh counts, it's ideal for adhesive, flour milling, pharmaceutical, chemical, paint, and food processing plants.",
+    materials: { label: "Fabric options", items: ["Nylon", "Polyester"] },
+    quoteItem: "size and quantity",
+    images: ["bolting-cloth"],
+  },
 ];
 
 /* ---------------- helpers ---------------- */
@@ -371,7 +401,7 @@ export const productAnchorHref = (p: Product) => `/products/${p.category}#${p.sl
 export const productHref = (p: Product) => (p.keyPage ? `/products/${p.category}/${p.slug}` : productAnchorHref(p));
 
 export const productImageAlt = (p: Product, index = 0) =>
-  `${p.name} – Riddhi Fabrics, Vapi${index > 0 ? ` (photo ${index + 1})` : ""}`;
+  `${p.name} - Riddhi Fabrics, Vapi${index > 0 ? ` (photo ${index + 1})` : ""}`;
 
 /** Products overview page (brief §4) */
 export const productsOverview = {

@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { Hero } from "@/components/home/Hero";
 import { WhyRiddhi } from "@/components/home/WhyRiddhi";
 import { NumbersStrip } from "@/components/home/NumbersStrip";
+import { ClientLogos } from "@/components/home/ClientLogos";
 import { UspStrip } from "@/components/sections/UspStrip";
 import { ProcessStrip } from "@/components/sections/ProcessStrip";
 import { CategoryGrid } from "@/components/sections/CategoryGrid";
@@ -80,6 +81,9 @@ export default function HomePage() {
 
       {/* 1.8 Numbers */}
       <NumbersStrip />
+
+      {/* Our Clients logo wall */}
+      <ClientLogos />
 
       {/* 1.9 FAQ, then the CTA band (layout) */}
       <FaqList tone="white" />

@@ -5,10 +5,12 @@ export function ProductSpecs({ product, compact = false }: { product: Product; c
   const label = "font-heading text-xs font-semibold tracking-[0.14em] text-leaf-600 uppercase";
   return (
     <dl className={compact ? "space-y-4" : "space-y-6"}>
-      <div>
-        <dt className={label}>Used in</dt>
-        <dd className="mt-1.5 leading-relaxed text-charcoal">{product.usedIn}</dd>
-      </div>
+      {product.usedIn && (
+        <div>
+          <dt className={label}>Used in</dt>
+          <dd className="mt-1.5 leading-relaxed text-charcoal">{product.usedIn}</dd>
+        </div>
+      )}
       {product.options && product.options.length > 0 && (
         <div>
           <dt className={label}>Options</dt>

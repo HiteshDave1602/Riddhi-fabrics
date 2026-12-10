@@ -20,7 +20,7 @@ export function CategoryGrid({ headingLevel = "h3" }: { headingLevel?: "h2" | "h
           >
             <SmartImage
               imageKey={productImageKey(c.cardImage)}
-              alt={`${c.name} – Riddhi Fabrics, Vapi`}
+              alt={`${c.name} - Riddhi Fabrics, Vapi`}
               ratio="1/1"
               placeholderLabel={c.name}
               sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 128px"

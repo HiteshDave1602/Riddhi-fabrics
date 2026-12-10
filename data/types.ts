@@ -32,7 +32,8 @@ export interface Product {
   category: CategorySlug;
   name: string;
   description: string;
-  usedIn: string;
+  /** Optional: left out when the client hasn't supplied it */
+  usedIn?: string;
   options?: string[];
   materials?: { label: "Fabric options" | "Material options"; items: string[] };
   /** The size item used in "What to send for a quote" */

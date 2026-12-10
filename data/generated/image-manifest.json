@@ -71,8 +71,8 @@
   },
   "products/01-nutsche-filter-bags": {
     "src": "/images/products/01-nutsche-filter-bags.webp",
-    "width": 1164,
-    "height": 1167
+    "width": 834,
+    "height": 689
   },
   "products/02-pp-nylon-filter-bags-1": {
     "src": "/images/products/02-pp-nylon-filter-bags-1.webp",
@@ -81,27 +81,87 @@
   },
   "products/05-fbd-bags": {
     "src": "/images/products/05-fbd-bags.webp",
-    "width": 1193,
-    "height": 995
+    "width": 489,
+    "height": 412
   },
   "products/08-glass-fiber-filter-bags": {
     "src": "/images/products/08-glass-fiber-filter-bags.webp",
-    "width": 1200,
-    "height": 1157
+    "width": 500,
+    "height": 302
+  },
+  "products/10-rvdf-bags": {
+    "src": "/images/products/10-rvdf-bags.webp",
+    "width": 500,
+    "height": 281
+  },
+  "products/11-sparkler-filter-pads-1": {
+    "src": "/images/products/11-sparkler-filter-pads-1.webp",
+    "width": 512,
+    "height": 512
   },
   "products/13-lint-free-cloths": {
     "src": "/images/products/13-lint-free-cloths.webp",
     "width": 1162,
     "height": 980
   },
-  "products/14-filter-press-cloth": {
-    "src": "/images/products/14-filter-press-cloth.webp",
+  "products/15-butterfly-filter-press-cloth": {
+    "src": "/images/products/15-butterfly-filter-press-cloth.webp",
     "width": 1200,
     "height": 917
   },
+  "products/16-leaf-filter-bags": {
+    "src": "/images/products/16-leaf-filter-bags.webp",
+    "width": 403,
+    "height": 496
+  },
+  "products/19-pp-woven-cartridge-filters-1": {
+    "src": "/images/products/19-pp-woven-cartridge-filters-1.webp",
+    "width": 550,
+    "height": 550
+  },
+  "products/20-pp-woven-cartridge-filters-2": {
+    "src": "/images/products/20-pp-woven-cartridge-filters-2.webp",
+    "width": 500,
+    "height": 500
+  },
+  "products/22-jet-mill-filter-bags": {
+    "src": "/images/products/22-jet-mill-filter-bags.webp",
+    "width": 500,
+    "height": 500
+  },
+  "products/23-rcvd-filter-bags": {
+    "src": "/images/products/23-rcvd-filter-bags.webp",
+    "width": 508,
+    "height": 508
+  },
+  "products/24-rvd-filter-bags": {
+    "src": "/images/products/24-rvd-filter-bags.webp",
+    "width": 500,
+    "height": 500
+  },
   "products/27-bottom-discharge-centrifuge-bags": {
     "src": "/images/products/27-bottom-discharge-centrifuge-bags.webp",
-    "width": 1034,
-    "height": 1200
+    "width": 721,
+    "height": 543
+  },
+  "products/28-membrane-filter-bags": {
+    "src": "/images/products/28-membrane-filter-bags.webp",
+    "width": 460,
+    "height": 460
+  },
+  "products/bolting-cloth": {
+    "src": "/images/products/bolting-cloth.webp",
+    "width": 1200,
+    "height": 857
+  },
+  "products/hdpe-filter-cloth": {
+    "src": "/images/products/hdpe-filter-cloth.webp",
+    "width": 1200,
+    "height": 1139
+  },
+  "products/zero-leakage-filter-press-cloth": {
+    "src": "/images/products/zero-leakage-filter-press-cloth.webp",
+    "width": 500,
+    "height": 500
   }
 }

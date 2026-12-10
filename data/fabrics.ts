@@ -10,10 +10,14 @@ export const fabricGuideSeo: SeoMeta = {
 
 export type Rating = "Excellent" | "Good" | "Fair" | "Poor";
 
+/** Used for cloth constructions (Monofilament, Mono Multi) whose limits come from the yarn they are woven from. */
+export const BASE_YARN = "Depends on base yarn";
+export type FabricValue = Rating | typeof BASE_YARN;
+
 export interface FabricRow {
   fabric: string;
-  acid: Rating;
-  alkali: Rating;
+  acid: FabricValue;
+  alkali: FabricValue;
   temp: string;
   usedFor: string;
 }
@@ -56,7 +60,7 @@ export const fabricGuide = {
         usedFor: "Edible oil and general low-cost filtration",
       },
       {
-        fabric: "PTFE",
+        fabric: "PTFE (Teflon)",
         acid: "Excellent",
         alkali: "Excellent",
         temp: "Up to ~260 °C",
@@ -69,7 +73,46 @@ export const fabricGuide = {
         temp: "Up to ~260 °C",
         usedFor: "High-temperature gas and flue filtration",
       },
+      {
+        fabric: "PP Multifilament",
+        acid: "Excellent",
+        alkali: "Excellent",
+        temp: "Up to ~90 °C",
+        usedFor: "Fine particle retention in filter press and centrifuge duty",
+      },
+      // TODO: provisional values, confirm with client (Bhavin Naik) before launch.
+      {
+        fabric: "Monofilament",
+        acid: "Good",
+        alkali: "Good",
+        temp: "Up to ~90 °C",
+        usedFor: "Easy cake release and easy cleaning, in filter press, centrifuge and liquid filtration",
+      },
+      // TODO: provisional values, confirm with client (Bhavin Naik) before launch.
+      {
+        fabric: "Mono Multi",
+        acid: "Good",
+        alkali: "Good",
+        temp: "Up to ~90 °C",
+        usedFor: "Balance of cake release and fine particle retention",
+      },
+      {
+        fabric: "Ryton (PPS)",
+        acid: "Excellent",
+        alkali: "Excellent",
+        temp: "Up to ~190 °C",
+        usedFor: "High-temperature, chemically aggressive dust collector bags",
+      },
+      {
+        fabric: "Nomex (aramid)",
+        acid: "Poor",
+        alkali: "Fair",
+        temp: "Up to ~200 °C",
+        usedFor: "Heat-resistant dust collection",
+      },
     ] satisfies FabricRow[],
+    constructionNote:
+      "Monofilament and Mono Multi describe how the cloth is woven. Values shown are typical for PP and polyester based cloth; limits depend on the base yarn.",
     note: "Values are general guidance. Final selection depends on your actual process conditions.",
   },
 

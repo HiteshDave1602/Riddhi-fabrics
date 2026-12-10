@@ -19,13 +19,10 @@ const OUT = "public/images/products";
 const MAX = 1200; // longest side, px
 
 const PHOTOS = [
-  { name: "01-nutsche-filter-bags", file: "upload-01.png" }, // round stitched vessel cloth
   { name: "02-pp-nylon-filter-bags-1", file: "upload-08.png" }, // felt and mesh liquid bags with rings
-  { name: "05-fbd-bags", file: "upload-05.png" }, // multi-finger FBD bag with drawstring
-  { name: "08-glass-fiber-filter-bags", file: "upload-04.png" }, // yellow glass-fiber pocket filter
   { name: "13-lint-free-cloths", file: "upload-07.png" }, // two lint-free rolls
   { name: "14-filter-press-cloth", file: "upload-09.png" }, // cloth with centre feed + corner holes
-  { name: "27-bottom-discharge-centrifuge-bags", file: "upload-06.png" }, // bag with centre hub cone
+  // 01, 05, 08 and 27 now come from the docx: see scripts/prepare-docx-product-photos.mjs.
   // Not used for a product (no matching product name):
   //   upload-02.png  woven monofilament swatches (cream / white / blue)
   //   upload-03.png  grey woven-pattern graphic

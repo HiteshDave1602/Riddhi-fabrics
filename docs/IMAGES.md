@@ -11,7 +11,11 @@ Files with **REPLACE** anywhere in the name are **always ignored** (brief §13.1
 
 `scripts/prepare-product-photos.mjs` makes these from the transparent PNG cut-outs in `_source/product-originals/`. It trims the empty margin, caps the longest side at 1200 px and exports WebP with transparency. The file-to-slot mapping is in the script. Run `node scripts/prepare-product-photos.mjs` after editing it.
 
-Done so far: 01, 02, 05, 08, 13, 14 and 27.
+`scripts/prepare-docx-product-photos.mjs` makes 01, 05, 08, 10, 11, 16, 19, 20, 22, 23, 24, 27 and 28 from the photos in the client's "Product and Description" docx (`_source/product-docx/`). It uses a photo only where the docx heading is the same product name as on the site, and skips photos with watermarks, overlays or collages.
+
+`scripts/prepare-client-product-photos.mjs` makes `zero-leakage-filter-press-cloth`, `hdpe-filter-cloth` and `bolting-cloth` from the photos the client sent separately (`_source/product-client/`).
+
+Done so far: 01, 02, 05, 08, 10, 11, 13, 15, 16, 19, 20, 22, 23, 24, 27 and 28, plus the three client photos below the table.
 
 | Base name | Product | Status in brief |
 |---|---|---|
@@ -45,6 +49,9 @@ Done so far: 01, 02, 05, 08, 13, 14 and 27.
 | 28-membrane-filter-bags | Membrane Filter Bags | Use |
 | 29-sparkler-filter-pads-2 | Sparkler Filter Pads | **Replace** |
 | 30-bag-lifting-centrifuge-bags | Bag-Lifting Centrifuge Bags | **Source a licensed stock photo** |
+| zero-leakage-filter-press-cloth | Zero Leakage Filter Press Cloth | Use (client photo) |
+| hdpe-filter-cloth | HDPE Filter Cloth | Use (client photo) |
+| bolting-cloth | Bolting Cloth | Use (client photo) |
 
 ## `public/images/factory/` (brief §13.2)
 

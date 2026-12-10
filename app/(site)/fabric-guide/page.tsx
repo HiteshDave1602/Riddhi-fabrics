@@ -1,4 +1,4 @@
-import { fabricGuide, fabricGuideSeo } from "@/data/fabrics";
+import { BASE_YARN, fabricGuide, fabricGuideSeo, type FabricValue } from "@/data/fabrics";
 import { rfqHref } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import { Rich } from "@/lib/rich";
@@ -21,6 +21,12 @@ const tbodyCls = "max-md:grid max-md:gap-4";
 const trCls = "border-b border-line last:border-b-0 max-md:block max-md:rounded-2xl max-md:border max-md:bg-white max-md:p-5 max-md:last:border-b";
 const tdCls =
   "px-5 py-4 align-top md:first:pl-6 max-md:flex max-md:items-start max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:before:shrink-0 max-md:before:text-sm max-md:before:text-grey max-md:before:content-[attr(data-label)]";
+
+/** Cloth constructions have no fixed rating: show the text instead of a dot badge. */
+function ResistanceCell({ value }: { value: FabricValue }) {
+  if (value === BASE_YARN) return <span className="text-grey italic">{value}</span>;
+  return <RatingBadge rating={value} />;
+}
 
 /** Fabric Selection Guide (brief §7). */
 export default function FabricGuidePage() {
@@ -56,13 +62,18 @@ export default function FabricGuidePage() {
                   >
                     {r.fabric}
                   </th>
-                  <td className={tdCls} data-label={cAcid}>
-                    <RatingBadge rating={r.acid} />
+                  <td className={`${tdCls} max-md:text-right`} data-label={cAcid}>
+                    <ResistanceCell value={r.acid} />
                   </td>
-                  <td className={tdCls} data-label={cAlkali}>
-                    <RatingBadge rating={r.alkali} />
+                  <td className={`${tdCls} max-md:text-right`} data-label={cAlkali}>
+                    <ResistanceCell value={r.alkali} />
                   </td>
-                  <td className={`${tdCls} font-medium whitespace-nowrap text-charcoal`} data-label={cTemp}>
+                  <td
+                    className={`${tdCls} max-md:text-right ${
+                      r.temp === BASE_YARN ? "text-grey italic" : "font-medium whitespace-nowrap text-charcoal"
+                    }`}
+                    data-label={cTemp}
+                  >
                     {r.temp}
                   </td>
                   <td className={`${tdCls} text-grey max-md:text-right`} data-label={cUsed}>
@@ -73,7 +84,8 @@ export default function FabricGuidePage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-5 text-sm text-grey italic">{comparison.note}</p>
+        <p className="mt-5 text-sm leading-relaxed text-grey">{comparison.constructionNote}</p>
+        <p className="mt-2 text-sm text-grey italic">{comparison.note}</p>
 
         {/* Special options */}
         <div className="mt-12 rounded-[var(--radius-card)] bg-tint p-6 sm:p-8">
