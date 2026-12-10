@@ -1,8 +1,7 @@
 /**
- * Prepares the product photos (brief §13.1) for the website: trims the empty
- * transparent margin, resizes and saves WebP (alpha kept) to
- * public/images/products/<base-name>.webp. The site shows them with
- * object-contain on the #F6F9F5 off-white card background.
+ * Prepares the product photos (brief §13.1) for the website: puts each transparent cut-out
+ * on the shared 1200×900 product canvas (scripts/lib/product-canvas.mjs) and saves
+ * public/images/products/<base-name>.webp.
  *
  *   node scripts/prepare-product-photos.mjs
  *
@@ -10,18 +9,18 @@
  * To change a photo, edit PHOTOS below and re-run, then rebuild.
  * Base names must match docs/IMAGES.md / data/products.ts.
  */
-import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
+import { saveProductPhoto } from "./lib/product-canvas.mjs";
 
 const SRC = "_source/product-originals";
 const OUT = "public/images/products";
-const MAX = 1200; // longest side, px
 
 const PHOTOS = [
   { name: "02-pp-nylon-filter-bags-1", file: "upload-08.png" }, // felt and mesh liquid bags with rings
-  { name: "13-lint-free-cloths", file: "upload-07.png" }, // two lint-free rolls
-  { name: "14-filter-press-cloth", file: "upload-09.png" }, // cloth with centre feed + corner holes
+  // 14 (filter press cloth) now comes from the client's "products image" PDF:
+  //   see scripts/prepare-client-product-photos.mjs. upload-09.png is no longer used.
+  // 13 (lint-free cloths) now comes from the client's photo: see scripts/prepare-client-product-photos.mjs.
   // 01, 05, 08 and 27 now come from the docx: see scripts/prepare-docx-product-photos.mjs.
   // Not used for a product (no matching product name):
   //   upload-02.png  woven monofilament swatches (cream / white / blue)
@@ -37,12 +36,6 @@ for (const p of PHOTOS) {
     console.warn(`skip ${p.name}: ${input} not found`);
     continue;
   }
-  // Trim fully transparent margins (soft glows are kept), then cap the size.
-  const trimmed = await sharp(input).trim({ threshold: 10 }).toBuffer();
-  await sharp(trimmed)
-    .resize({ width: MAX, height: MAX, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 82, alphaQuality: 90 })
-    .toFile(path.join(OUT, `${p.name}.webp`));
-  const m = await sharp(path.join(OUT, `${p.name}.webp`)).metadata();
-  console.log(`${p.name}.webp  ← ${p.file}  (${m.width}×${m.height})`);
+  const kind = await saveProductPhoto(fs.readFileSync(input), path.join(OUT, `${p.name}.webp`));
+  console.log(`${p.name}.webp  ← ${p.file}  (${kind})`);
 }

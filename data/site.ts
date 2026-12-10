@@ -72,7 +72,7 @@ export const site = {
    * /public/Riddhi-Fabrics-Brochure.pdf – buttons then show "Brochure coming soon".
    */
   brochure: {
-    available: false,
+    available: true,
     href: "/Riddhi-Fabrics-Brochure.pdf",
     fileName: "Riddhi-Fabrics-Brochure.pdf",
   },

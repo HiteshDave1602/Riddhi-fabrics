@@ -25,8 +25,8 @@ export const usps: { icon: IconName; title: string; text: string }[] = [
   { icon: "box", title: "No minimum order", text: "One bag or a full set, we make it." },
   {
     icon: "flask",
-    title: "On-site process consultation",
-    text: "We visit your plant to understand your process before recommending a fabric.",
+    title: "Practical solutions, not just supply",
+    text: "Tell us what's going wrong on your line. We'll make the filter that fixes it, standard or custom.",
   },
   { icon: "needle", title: "Made in-house", text: "Cutting and stitching all done at our Vapi unit." },
 ];
@@ -46,8 +46,8 @@ export const processStrip = {
   steps: [
     {
       n: "01",
-      title: "We study your process",
-      text: "We visit your plant to understand your equipment, product and operating conditions.",
+      title: "We understand your process first",
+      text: "On a call, at our office, or at your plant if needed, we study your equipment, product and operating conditions.",
     },
     {
       n: "02",

@@ -26,8 +26,8 @@ export const processPage = {
   steps: [
     {
       n: 1,
-      title: "Process study at your plant",
-      text: "Our M.D. & CEO, Mr. Bhavin Naik, visits your plant to understand how your filtration works. We look at:",
+      title: "We understand your process first",
+      text: "On a call, at our office, or at your plant if needed, we study how your filtration works. We look at:",
       list: [
         "Operating **temperature**",
         "**pH** and the chemical nature of the slurry, liquid or gas",
@@ -45,7 +45,7 @@ export const processPage = {
     {
       n: 3,
       title: "Sourcing the right raw fabric",
-      text: "We source the recommended raw fabric from trusted suppliers. Since we're not tied to one mill, the choice is made for your process.",
+      text: "We source the recommended raw fabric from trusted manufacturers. Since we're not tied to one mill, the choice is made for your process.",
     },
     {
       n: 4,

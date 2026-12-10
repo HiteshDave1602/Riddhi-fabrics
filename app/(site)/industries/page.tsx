@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { industries, industriesPage, industriesSeo } from "@/data/industries";
 import { categoryHref, getCategory } from "@/data/categories";
+import { getProduct, productHref } from "@/data/products";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
@@ -8,6 +9,9 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 
 export const metadata = pageMetadata(industriesSeo, "/industries");
+
+const chipClass =
+  "inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-offwhite px-3.5 py-1.5 text-sm font-medium text-brand transition-colors hover:border-leaf hover:bg-leaf/10";
 
 /** Industries We Serve (brief §6). Each industry has an anchor, linked from the Home grid. */
 export default function IndustriesPage() {
@@ -38,9 +42,24 @@ export default function IndustriesPage() {
                     <li key={slug}>
                       <Link
                         href={categoryHref(slug)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-offwhite px-3.5 py-1.5 text-sm font-medium text-brand transition-colors hover:border-leaf hover:bg-leaf/10"
+                        className={chipClass}
                       >
                         {cat.name}
+                        <Icon name="arrow-right" className="size-3.5" />
+                      </Link>
+                    </li>
+                  );
+                })}
+                {ind.products?.map((slug) => {
+                  const p = getProduct(slug);
+                  if (!p) return null;
+                  return (
+                    <li key={slug}>
+                      <Link
+                        href={productHref(p)}
+                        className={chipClass}
+                      >
+                        {p.name}
                         <Icon name="arrow-right" className="size-3.5" />
                       </Link>
                     </li>

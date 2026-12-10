@@ -20,7 +20,7 @@ export const categories: Category[] = [
     slug: "centrifuge-bags",
     name: "Centrifuge Bags",
     cardLine: "Top discharge, bottom discharge, bag-lifting and peeler types",
-    cardImage: "25-top-discharge-centrifuge-bags-1",
+    cardImage: "04-centrifuge-bags", // client photo labelled "Centrifuge bags"
     h1: "Centrifuge Bags",
     intro:
       "Centrifuge filter bags made to your basket size, built to hold up under high-speed operation batch after batch.",
@@ -61,15 +61,15 @@ export const categories: Category[] = [
   {
     slug: "dust-collection",
     name: "Dust Collection",
-    cardLine: "Dust collector, PTFE, glass fiber and membrane filter bags",
-    cardImage: "07-ptfe-filter-bags",
+    cardLine: "Dust collector, SFD, PTFE, glass fiber and membrane filter bags",
+    cardImage: "dust-collection", // client photo labelled "Dust collection"
     h1: "Dust Collection",
     intro:
       "Filter bags for bag houses and dust collectors, from everyday dust to high-temperature and chemically aggressive duty.",
     seo: {
       title: "Dust Collector Bags, PTFE & Glass Fiber Filter Bags | Riddhi Fabrics Vapi",
       description:
-        "Dust collector filter bags in polyester, PP, PTFE, glass fiber and PTFE membrane, for bag houses and pulse-jet collectors. Made to size in Vapi.",
+        "Dust collector and SFD filter bags in polyester, PP, Nomex, PTFE, glass fiber and PTFE membrane, for bag houses, pulse-jet collectors and spin flash dryers. Made to size in Vapi.",
     },
   },
   {

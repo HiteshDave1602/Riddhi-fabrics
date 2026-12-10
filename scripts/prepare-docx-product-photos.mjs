@@ -6,9 +6,8 @@
  *
  *   node scripts/prepare-docx-product-photos.mjs
  *
- * Crops off screenshot card edges where noted, caps the longest side at 1200 px
- * (never upscales) and saves WebP at quality 80 to public/images/products/<name>.webp.
- * The site shows them with object-contain on the #F6F9F5 background.
+ * Crops off screenshot card edges where noted, then puts each photo on the shared 1200×900
+ * product canvas (scripts/lib/product-canvas.mjs) and saves public/images/products/<name>.webp.
  *
  * Not used (watermark, text overlay, collage or screenshot): image6 (Dust Collector),
  * image9 (Pulverizer Balloon), image12 (PP Pleated), image17 + image18 (Candle),
@@ -19,11 +18,10 @@
 import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
+import { saveProductPhoto } from "./lib/product-canvas.mjs";
 
 const SRC = "_source/product-docx";
 const OUT = "public/images/products";
-const MAX = 1200; // longest side, px
-const QUALITY = 80;
 
 const PHOTOS = [
   // Rounded screenshot frame on white: cut inside the corners.
@@ -56,10 +54,6 @@ for (const p of PHOTOS) {
   if (p.crop) buf = await sharp(buf).extract(p.crop).toBuffer();
   if (p.trim) buf = await sharp(buf).trim({ background: "#ffffff", threshold: 12 }).toBuffer();
   const out = path.join(OUT, `${p.name}.webp`);
-  await sharp(buf)
-    .resize({ width: MAX, height: MAX, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: QUALITY })
-    .toFile(out);
-  const m = await sharp(out).metadata();
-  console.log(`${p.name}.webp  ← ${p.file}  (${m.width}×${m.height}, ${(fs.statSync(out).size / 1024).toFixed(0)} KB)`);
+  const kind = await saveProductPhoto(buf, out);
+  console.log(`${p.name}.webp  ← ${p.file}  (${kind}, ${(fs.statSync(out).size / 1024).toFixed(0)} KB)`);
 }

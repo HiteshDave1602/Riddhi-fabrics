@@ -12,6 +12,8 @@ export interface Industry {
   icon: IconName;
   copy: string;
   categories: CategorySlug[];
+  /** Product slugs shown as extra chips after the categories (linked to the product) */
+  products?: string[];
 }
 
 export const industriesSeo: SeoMeta = {
@@ -23,7 +25,7 @@ export const industriesSeo: SeoMeta = {
 export const industriesPage = {
   h1: "Filtration for the Industries That Run Gujarat",
   intro:
-    "Since 1985, we've supplied filter media to the process industries around Vapi and across Gujarat. Each industry filters differently, so we start by understanding yours.",
+    "Since 1986, we've supplied filter media to the process industries around Vapi, across Gujarat and across India. Each industry filters differently, so we start by understanding yours.",
   cta: { label: "Tell Us About Your Process", href: "/contact#rfq" },
 };
 
@@ -39,8 +41,9 @@ export const industries: Industry[] = [
     slug: "chemicals",
     name: "Chemicals",
     icon: "flask",
-    copy: "Filter press cloth, centrifuge bags, candle and RVDF bags for product recovery and slurry filtration, with fabric chosen for your chemistry and temperature.",
+    copy: "Filter press cloth, centrifuge bags, Nutsche filter bags, candle and RVDF bags for product recovery and slurry filtration, with fabric chosen for your chemistry and temperature.",
     categories: ["filter-press-cloth", "centrifuge-bags", "liquid-filtration"],
+    products: ["nutsche-filter-bags"],
   },
   {
     slug: "dyes-pigments",
@@ -82,7 +85,7 @@ export const industries: Industry[] = [
     slug: "carbon-black",
     name: "Carbon Black",
     icon: "flame",
-    copy: "High-temperature glass fiber, PTFE and membrane filter bags for capturing fine carbon black.",
+    copy: "Higher mesh, PP multifilament and customised filter bags for capturing fine carbon black.",
     categories: ["dust-collection"],
   },
 ];

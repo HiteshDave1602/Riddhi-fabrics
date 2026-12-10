@@ -19,7 +19,7 @@ export const products: Product[] = [
     usedIn:
       "plate-and-frame, recessed chamber and membrane filter presses in chemical, dye and pigment, pharmaceutical and edible oil plants, and for sludge dewatering in ETP, CETP and WTP, including biomass sludge.",
     options: ["stitched edges", "feed holes and corner holes to your plate drawing", "all standard and custom plate sizes"],
-    materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "Cotton", "PTFE"] },
+    materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "Cotton", "PTFE", "PP Multifilament", "Monofilament", "Mono Multi"] },
     quoteItem: "plate size, number of plates and filter press make",
     images: ["14-filter-press-cloth"],
   },
@@ -31,7 +31,7 @@ export const products: Product[] = [
       "Two cloth panels joined by a stitched centre neck, so a single piece covers both faces of the filter plate. Quick to fit, quick to replace and well sealed around the feed hole.",
     usedIn: "recessed chamber filter presses with a centre feed",
     options: ["made to your plate size and neck diameter"],
-    materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon"] },
+    materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "PP Multifilament", "Monofilament", "Mono Multi"] },
     quoteItem: "plate size and centre feed hole diameter",
     images: ["15-butterfly-filter-press-cloth"],
   },
@@ -112,7 +112,7 @@ export const products: Product[] = [
     options: ["made to your basket diameter and width"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "PTFE"] },
     quoteItem: "basket diameter and width, and centrifuge make",
-    images: ["21-peeler-centrifuge-bags"], // REPLACE in brief
+    images: ["21-peeler-centrifuge-bags"], // client photo (sent in chat)
     keyPage: {
       seo: {
         title: "Peeler Centrifuge Bags & Cloth | Riddhi Fabrics Vapi",
@@ -152,7 +152,7 @@ export const products: Product[] = [
     options: ["made to your candle length and diameter"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "PTFE"] },
     quoteItem: "candle length and diameter, and number of candles",
-    images: ["17-candle-filter-bags", "18-candle-filter-bags"], // both REPLACE in brief
+    images: ["17-candle-filter-bags", "18-candle-filter-bags"], // 17 = client photo; 18 REPLACE in brief
   },
   {
     slug: "leaf-filter-bags",
@@ -266,7 +266,7 @@ export const products: Product[] = [
     options: ["made to your pulverizer's outlet size"],
     materials: { label: "Fabric options", items: ["Polyester", "Cotton", "PP"] },
     quoteItem: "pulverizer model and outlet size",
-    images: ["09-pulverizer-balloon-filter-bags"], // REPLACE in brief
+    images: ["09-pulverizer-balloon-filter-bags"], // client photo (products image PDF)
   },
 
   /* ---------------- 5.5 Dust Collection ---------------- */
@@ -280,7 +280,7 @@ export const products: Product[] = [
     options: ["made to your cage diameter and length", "snap-band, ring and other top fittings"],
     materials: { label: "Fabric options", items: ["Polyester", "PP", "PTFE", "Glass Fiber", "Anti-static"] },
     quoteItem: "bag diameter and length, top fitting type and operating temperature",
-    images: ["06-dust-collector-bags"], // REPLACE in brief
+    images: ["06-dust-collector-bags"], // client photo (products image PDF)
     keyPage: {
       seo: {
         title: "Dust Collector Bags Manufacturer in Vapi | Bag Filters | Riddhi Fabrics",
@@ -288,6 +288,16 @@ export const products: Product[] = [
           "Dust collector filter bags for bag houses and pulse-jet dust collectors, made to your cage size in polyester, PP, PTFE and glass fiber.",
       },
     },
+  },
+  {
+    slug: "sfd-dust-collector-bags",
+    category: "dust-collection",
+    name: "SFD Dust Collector Bags",
+    description:
+      "Made for Spin Flash Dryers (SFD), our SFD Dust Collector Bags catch fine dried powder cleanly while letting hot exhaust air pass through safely. Custom-stitched from strong Polyester, Polypropylene, Nomex, and Antistatic fabrics with reinforced seams and ring tops, they handle continuous heat and pulse-jet cleaning without tearing. Tailored to your exact dryer dimensions, they're ideal for chemical, pharmaceutical, pigment, agrochemical, and food drying plants.",
+    materials: { label: "Fabric options", items: ["Polyester", "PP", "Nomex", "Anti-static"] },
+    quoteItem: "dryer model, bag diameter and length, and operating temperature",
+    images: ["sfd-dust-collector-bags"],
   },
   {
     slug: "ptfe-filter-bags",
