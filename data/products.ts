@@ -91,6 +91,17 @@ export const products: Product[] = [
     },
   },
   {
+    // Added from the client's "last Changes required on website" document (2026-12-14); copy as supplied.
+    slug: "manual-centrifuge-bags",
+    category: "centrifuge-bags",
+    name: "Manual Centrifuge Bags",
+    description:
+      "Made to fit snugly inside centrifuge baskets, our Centrifuge Bags separate solids from liquids cleanly during high-speed spinning and make cake unloading quick and easy. Custom-stitched from strong Polypropylene, Polyester, and Nylon fabrics with reinforced seams, they prevent leaks and handle heavy loads. Tailored to your exact basket size, they're ideal for pharmaceutical, chemical, bulk drug, and food plants.",
+    materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon"] },
+    quoteItem: "basket diameter and height",
+    images: ["manual-centrifuge-bags-hd"], // client white studio shot (sent in chat 2026-12-14)
+  },
+  {
     slug: "bag-lifting",
     category: "centrifuge-bags",
     name: "Bag-Lifting Centrifuge Bags",
@@ -199,7 +210,7 @@ export const products: Product[] = [
     options: ["cut to your plate diameter and centre hole"],
     materials: { label: "Material options", items: ["Cellulose", "PP", "Polyester"] },
     quoteItem: "plate diameter, centre hole size and number of plates",
-    images: ["11-sparkler-filter-pads-1", "29-sparkler-filter-pads-2"], // 29 REPLACE in brief
+    images: ["11-sparkler-filter-pads-white", "29-sparkler-filter-pads-2"], // 29 REPLACE in brief
   },
 
   /* ---------------- 5.4 Dryer & Mill Bags ---------------- */
@@ -281,7 +292,9 @@ export const products: Product[] = [
     options: ["made to your cage diameter and length", "snap-band, ring and other top fittings"],
     materials: { label: "Fabric options", items: ["Polyester", "PP", "PTFE", "Glass Fiber", "Anti-static"] },
     quoteItem: "bag diameter and length, top fitting type and operating temperature",
-    images: ["06-dust-collector-bags-white"], // client photo (sent in chat 2026-12-14)
+    // Main: client white studio shot of bags and cage (sent in chat 2026-12-14). 2nd: three bags cropped out of a
+    // web screenshot in the client's "last Changes" document (scripts/prepare-last-changes-photos.mjs)
+    images: ["06-dust-collector-bags-cage-hd", "06-dust-collector-bags-trio-white"],
     keyPage: {
       seo: {
         title: "Dust Collector Bags Manufacturer in Vapi | Bag Filters | Riddhi Fabrics",
@@ -298,7 +311,7 @@ export const products: Product[] = [
       "Made for Spin Flash Dryers (SFD), our SFD Dust Collector Bags catch fine dried powder cleanly while letting hot exhaust air pass through safely. Custom-stitched from strong Polyester, Polypropylene, Nomex, and Antistatic fabrics with reinforced seams and ring tops, they handle continuous heat and pulse-jet cleaning without tearing. Tailored to your exact dryer dimensions, they're ideal for chemical, pharmaceutical, pigment, agrochemical, and food drying plants.",
     materials: { label: "Fabric options", items: ["Polyester", "PP", "Nomex", "Anti-static"] },
     quoteItem: "dryer model, bag diameter and length, and operating temperature",
-    images: ["sfd-dust-collector-bags"],
+    images: ["sfd-dust-collector-bags-hd"], // client white studio shot (sent in chat 2026-12-14)
   },
   {
     slug: "ptfe-filter-bags",
@@ -328,7 +341,7 @@ export const products: Product[] = [
     options: ["made to your bag size and fitting"],
     materials: { label: "Fabric options", items: ["Glass Fiber (with PTFE treatment where required)"] },
     quoteItem: "bag dimensions and operating temperature",
-    images: ["08-glass-fiber-filter-bags-fill"],
+    images: ["08-glass-fiber-filter-bags-hd"], // client photo (sent in chat 2026-12-14)
   },
   {
     slug: "membrane-filter-bags",
@@ -340,7 +353,7 @@ export const products: Product[] = [
     options: ["made to your bag size and fitting"],
     materials: { label: "Fabric options", items: ["Polyester or Glass Fiber base with PTFE membrane"] },
     quoteItem: "bag dimensions, operating temperature and dust type",
-    images: ["28-membrane-filter-bags-cutout"],
+    images: ["28-membrane-filter-bags-white"], // client photo (sent in chat 2026-12-14)
   },
 
   /* ---------------- 5.6 Allied Products ---------------- */
@@ -352,7 +365,9 @@ export const products: Product[] = [
     usedIn: "cartridge housings in chemical, water treatment, pharmaceutical and food processes",
     options: ["standard lengths and micron ratings"],
     quoteItem: "cartridge length, end cap type and micron rating",
-    images: ["12-pp-pleated-cartridge-filters"], // white studio shot, scripts/process-allied-images.py
+    // 12 = white studio shot (scripts/process-allied-images.py); -soft = client document photo on its
+    // soft grey background, shown edge to edge (scripts/prepare-last-changes-photos.mjs, 2026-12-14)
+    images: ["12-pp-pleated-cartridge-filters", "12-pp-pleated-cartridge-filters-soft"],
   },
   {
     slug: "pp-woven-cartridge-filters",
@@ -362,8 +377,8 @@ export const products: Product[] = [
     usedIn: "pre-filtration of water and process liquids",
     options: ["standard lengths and micron ratings"],
     quoteItem: "cartridge length and micron rating",
-    // 20 (whole cartridges on white) first: 19 is on a purple backdrop with the cartridge cut off.
-    images: ["20-pp-woven-cartridge-filters-2-white", "19-pp-woven-cartridge-filters-1"],
+    // 20 (client white studio shot, 2026-12-14) first: 19 is on a purple backdrop with the cartridge cut off.
+    images: ["20-pp-woven-cartridge-filters-hd", "19-pp-woven-cartridge-filters-1"],
   },
   {
     slug: "lint-free-cloths",
@@ -382,7 +397,7 @@ export const products: Product[] = [
       "Woven from strong high-density polyethylene yarn, our HDPE Filter Cloth separates solids from liquids cleanly with uniform mesh openings and steady flow rates. Best suited for filtering crystalline materials, its smooth surface releases crystals easily without clogging, while resisting acids, alkalis, and tearing. Available in rolls or custom-cut sizes across various mesh ratings, it's ideal for fertilizer, chemical, sugar, salt, and water treatment plants.",
     materials: { label: "Fabric options", items: ["HDPE"] },
     quoteItem: "size and quantity",
-    images: ["hdpe-filter-cloth-fill"],
+    images: ["hdpe-filter-cloth-hd"],
   },
   {
     slug: "bolting-cloth",
@@ -392,7 +407,7 @@ export const products: Product[] = [
       "Woven with uniform, precise mesh openings, our Bolting Cloth separates powders and liquids cleanly by exact particle size. Made from strong, flexible Nylon and Polyester monofilament yarns, it resists wear, moisture, and stretching during high-speed sifting and straining. Available in rolls or custom-cut sizes across wide micron and mesh counts, it's ideal for adhesive, flour milling, pharmaceutical, chemical, paint, and food processing plants.",
     materials: { label: "Fabric options", items: ["Nylon", "Polyester"] },
     quoteItem: "size and quantity",
-    images: ["bolting-cloth-white"],
+    images: ["bolting-cloth-hd"],
   },
 ];
 

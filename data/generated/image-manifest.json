@@ -84,18 +84,23 @@
     "width": 1200,
     "height": 900
   },
-  "products/06-dust-collector-bags-white": {
-    "src": "/images/products/06-dust-collector-bags-white.webp",
+  "products/06-dust-collector-bags-cage-hd": {
+    "src": "/images/products/06-dust-collector-bags-cage-hd.webp",
     "width": 1200,
     "height": 900
+  },
+  "products/06-dust-collector-bags-trio-white": {
+    "src": "/images/products/06-dust-collector-bags-trio-white.webp",
+    "width": 602,
+    "height": 452
   },
   "products/07-ptfe-filter-bags-white": {
     "src": "/images/products/07-ptfe-filter-bags-white.webp",
     "width": 1200,
     "height": 900
   },
-  "products/08-glass-fiber-filter-bags-fill": {
-    "src": "/images/products/08-glass-fiber-filter-bags-fill.webp",
+  "products/08-glass-fiber-filter-bags-hd": {
+    "src": "/images/products/08-glass-fiber-filter-bags-hd.webp",
     "width": 1200,
     "height": 900
   },
@@ -109,8 +114,8 @@
     "width": 1200,
     "height": 900
   },
-  "products/11-sparkler-filter-pads-1": {
-    "src": "/images/products/11-sparkler-filter-pads-1.webp",
+  "products/11-sparkler-filter-pads-white": {
+    "src": "/images/products/11-sparkler-filter-pads-white.webp",
     "width": 1200,
     "height": 900
   },
@@ -118,6 +123,11 @@
     "src": "/images/products/12-pp-pleated-cartridge-filters.webp",
     "width": 1600,
     "height": 1600
+  },
+  "products/12-pp-pleated-cartridge-filters-soft": {
+    "src": "/images/products/12-pp-pleated-cartridge-filters-soft.webp",
+    "width": 591,
+    "height": 443
   },
   "products/13-lint-free-cloths-white": {
     "src": "/images/products/13-lint-free-cloths-white.webp",
@@ -149,8 +159,8 @@
     "width": 1200,
     "height": 900
   },
-  "products/20-pp-woven-cartridge-filters-2-white": {
-    "src": "/images/products/20-pp-woven-cartridge-filters-2-white.webp",
+  "products/20-pp-woven-cartridge-filters-hd": {
+    "src": "/images/products/20-pp-woven-cartridge-filters-hd.webp",
     "width": 1200,
     "height": 900
   },
@@ -184,8 +194,8 @@
     "width": 1200,
     "height": 900
   },
-  "products/28-membrane-filter-bags-cutout": {
-    "src": "/images/products/28-membrane-filter-bags-cutout.webp",
+  "products/28-membrane-filter-bags-white": {
+    "src": "/images/products/28-membrane-filter-bags-white.webp",
     "width": 1200,
     "height": 900
   },
@@ -204,10 +214,10 @@
     "width": 1200,
     "height": 900
   },
-  "products/bolting-cloth-white": {
-    "src": "/images/products/bolting-cloth-white.webp",
-    "width": 1600,
-    "height": 1600
+  "products/bolting-cloth-hd": {
+    "src": "/images/products/bolting-cloth-hd.webp",
+    "width": 1200,
+    "height": 900
   },
   "products/dryer-mill-bags-white": {
     "src": "/images/products/dryer-mill-bags-white.webp",
@@ -224,8 +234,8 @@
     "width": 1200,
     "height": 900
   },
-  "products/hdpe-filter-cloth-fill": {
-    "src": "/images/products/hdpe-filter-cloth-fill.webp",
+  "products/hdpe-filter-cloth-hd": {
+    "src": "/images/products/hdpe-filter-cloth-hd.webp",
     "width": 1200,
     "height": 900
   },
@@ -239,8 +249,13 @@
     "width": 1200,
     "height": 900
   },
-  "products/sfd-dust-collector-bags": {
-    "src": "/images/products/sfd-dust-collector-bags.webp",
+  "products/manual-centrifuge-bags-hd": {
+    "src": "/images/products/manual-centrifuge-bags-hd.webp",
+    "width": 1200,
+    "height": 900
+  },
+  "products/sfd-dust-collector-bags-hd": {
+    "src": "/images/products/sfd-dust-collector-bags-hd.webp",
     "width": 1200,
     "height": 900
   },

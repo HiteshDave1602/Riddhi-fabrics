@@ -28,25 +28,20 @@ const PHOTOS = [
   // 01 (Nutsche) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
   // Card border on the right and bottom: cut it off, then trim the white margin.
   // 05 (FBD) now comes from the client's photo sent in chat: prepare-client-product-photos.mjs (2026-12-14)
-  // A 500×302 shelf photo: the bags run off both sides and there is no plain background, so it
-  // is cut to 4:3 (about 10% off each side) and drawn edge to edge (lib/images.ts → fullBleedImages).
-  { name: "08-glass-fiber-filter-bags-fill", file: "image8.png", crop: { left: 48, top: 0, width: 403, height: 302 } },
+  // 08 (Glass Fiber) now comes from the client's sharper photo: prepare-client-product-photos.mjs (2026-12-14)
   // A 500×281 video still with the machine cut off on every side and no plain background, so it
   // is cut to 4:3 around the drum (losing 12% of the width at the left and 13% at the right) and
   // drawn edge to edge (lib/images.ts → fullBleedImages), like the Top Discharge photo (2026-12-14).
   { name: "10-rvdf-bags-fill", file: "image10.png", crop: { left: 40, top: 0, width: 375, height: 281 } },
-  { name: "11-sparkler-filter-pads-1", file: "image11.jpg" },
+  // 11 (Sparkler, first photo) now comes from the client's sharper shot: prepare-client-product-photos.mjs (2026-12-14)
   // 16 (Leaf) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
   { name: "19-pp-woven-cartridge-filters-1", file: "image19.jpeg" },
-  // Whole cartridges on white: shown first for PP Woven, on pure white to match the Allied frame.
-  { name: "20-pp-woven-cartridge-filters-2-white", file: "image20.jpg", background: "white" },
+  // 20 (PP Woven, first photo) now comes from the client's sharper shot: prepare-client-product-photos.mjs (2026-12-14)
   // 22 (Jet Mill) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
   // 23 (RCVD) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
   // 24 (RVD) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
   // 27 (Bottom Discharge) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
-  // The bag is cut out of its blue-grey wall (scripts/remove-background.py → image28-cutout.png),
-  // so it sits on the product background with no inner box (2026-12-14).
-  { name: "28-membrane-filter-bags-cutout", file: "image28-cutout.png" },
+  // 28 (Membrane) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
 ];
 
 fs.mkdirSync(OUT, { recursive: true });

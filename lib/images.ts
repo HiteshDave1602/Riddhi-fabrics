@@ -27,8 +27,11 @@ export const productImageKey = (baseName: string) => `products/${baseName}`;
 const fullBleedImages = new Set<string>([
   "products/25-top-discharge-centrifuge-bags-fill",
   "products/10-rvdf-bags-fill",
-  "products/08-glass-fiber-filter-bags-fill",
-  "products/hdpe-filter-cloth-fill",
+  "products/08-glass-fiber-filter-bags-hd",
+  "products/hdpe-filter-cloth-hd",
+  "products/bolting-cloth-hd",
+  "products/12-pp-pleated-cartridge-filters-soft",
+  "products/20-pp-woven-cartridge-filters-hd",
 ]);
 
 export const isFullBleed = (key: string) => fullBleedImages.has(key.toLowerCase());

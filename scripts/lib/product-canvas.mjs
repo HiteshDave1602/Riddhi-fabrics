@@ -8,7 +8,7 @@
  * - Full photo with a real background: centre-cropped to 4:3 to fill the canvas when its shape
  *   is close to 4:3 (so little is lost); otherwise shown whole, centred on #F6F9F5.
  *
- * Small sources are upscaled so the files all share one size.
+ * Small sources are upscaled so the files all share one size, unless maxUpscale caps it.
  */
 import sharp from "sharp";
 
@@ -45,12 +45,16 @@ async function tryTrim(buf, opts) {
 /**
  * @param {Buffer} input  any image sharp reads (already cropped/cleaned by the caller)
  * @param {string} out    path of the .webp to write
- * @param {{ background?: "product" | "white" }} [opts]  "white" keeps a cut-out on pure #FFFFFF
- *   instead of tinting it to #F6F9F5: for Allied Products, whose frames are white (SmartImage
- *   frame="white"), so the canvas and the frame are one colour.
+ * @param {{ background?: "product" | "white", quality?: number, maxUpscale?: number }} [opts]
+ *   background: "white" keeps a cut-out on pure #FFFFFF instead of tinting it to #F6F9F5: for
+ *   Allied Products, whose frames are white (SmartImage frame="white"), so the canvas and the
+ *   frame are one colour.
+ *   quality: WebP quality (default 80).
+ *   maxUpscale: for small cut-outs, never enlarge the product more than this; the 4:3 canvas
+ *   shrinks instead of the product being stretched to fill 1200×900.
  * @returns {Promise<"cut-out" | "cut-out, white" | "photo" | "photo, whole">}
  */
-export async function saveProductPhoto(input, out, { background = "product" } = {}) {
+export async function saveProductPhoto(input, out, { background = "product", quality = QUALITY, maxUpscale } = {}) {
   let flat = await sharp(input).rotate().flatten({ background: "#ffffff" }).removeAlpha().toBuffer();
   let isCutout = (await lightBorderShare(flat)) >= 0.85;
   if (!isCutout) {
@@ -65,34 +69,44 @@ export async function saveProductPhoto(input, out, { background = "product" } = 
     const cover = Math.abs(width / height - target) / target <= COVER_TOLERANCE;
     await sharp(flat)
       .resize({ ...CANVAS, fit: cover ? "cover" : "contain", position: "centre", background: BG, kernel: "lanczos3" })
-      .webp({ quality: QUALITY })
+      .webp({ quality })
       .toFile(out);
     return cover ? "photo" : "photo, whole";
   }
 
   const trimmed = await tryTrim(flat, { background: "#ffffff", threshold: 30 });
+  let size = CANVAS;
+  if (maxUpscale) {
+    const t = await sharp(trimmed).metadata();
+    const scale = Math.min((CANVAS.width * FILL) / t.width, (CANVAS.height * FILL) / t.height);
+    if (scale > maxUpscale) {
+      // A 4:3 canvas just big enough for the product at maxUpscale, keeping the FILL margin.
+      const w = Math.round(Math.max((t.width * maxUpscale) / FILL, (((t.height * maxUpscale) / FILL) * 4) / 3));
+      size = { width: w, height: Math.round((w * 3) / 4) };
+    }
+  }
   const product = await sharp(trimmed)
     .resize({
-      width: Math.round(CANVAS.width * FILL),
-      height: Math.round(CANVAS.height * FILL),
+      width: Math.round(size.width * FILL),
+      height: Math.round(size.height * FILL),
       fit: "inside",
       kernel: "lanczos3",
     })
     .toBuffer();
   const { width, height } = await sharp(product).metadata();
-  const left = Math.floor((CANVAS.width - width) / 2);
-  const top = Math.floor((CANVAS.height - height) / 2);
+  const left = Math.floor((size.width - width) / 2);
+  const top = Math.floor((size.height - height) / 2);
   const canvas = sharp(product).extend({
     left,
     top,
-    right: CANVAS.width - width - left,
-    bottom: CANVAS.height - height - top,
+    right: size.width - width - left,
+    bottom: size.height - height - top,
     background: "#ffffff",
   });
   if (background === "white") {
-    await canvas.webp({ quality: QUALITY }).toFile(out);
+    await canvas.webp({ quality }).toFile(out);
     return "cut-out, white";
   }
-  await canvas.linear(TINT, [0, 0, 0]).webp({ quality: QUALITY }).toFile(out);
+  await canvas.linear(TINT, [0, 0, 0]).webp({ quality }).toFile(out);
   return "cut-out";
 }

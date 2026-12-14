@@ -19,7 +19,7 @@ export const categories: Category[] = [
   {
     slug: "centrifuge-bags",
     name: "Centrifuge Bags",
-    cardLine: "Top discharge, bottom discharge, bag-lifting and peeler types",
+    cardLine: "Top discharge, bottom discharge, manual, bag-lifting and peeler types",
     cardImage: "04-centrifuge-bags-white", // client photo labelled "Centrifuge bags"
     h1: "Centrifuge Bags",
     intro:
@@ -27,7 +27,7 @@ export const categories: Category[] = [
     seo: {
       title: "Centrifuge Filter Bag Manufacturer in Vapi, Gujarat | Riddhi Fabrics",
       description:
-        "Top discharge, bottom discharge, bag-lifting and peeler centrifuge bags made to your basket size, for chemical and pharma plants. Urgent orders delivered quickly.",
+        "Top discharge, bottom discharge, manual, bag-lifting and peeler centrifuge bags made to your basket size, for chemical and pharma plants. Urgent orders delivered quickly.",
     },
   },
   {
