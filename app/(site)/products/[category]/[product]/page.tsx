@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { categoryHref, getCategory } from "@/data/categories";
 import { getProduct, keyProducts, productHref, productImageAlt, productsInCategory } from "@/data/products";
 import { pageMetadata } from "@/lib/metadata";
-import { getImage, productImageKey } from "@/lib/images";
+import { getImage, isFullBleed, productImageKey } from "@/lib/images";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
@@ -49,6 +49,7 @@ export default async function KeyProductPage({ params }: PageProps<"/products/[c
   const gallery = product.images.map((base, i) => ({
     img: getImage(productImageKey(base)) ?? null,
     alt: productImageAlt(product, i),
+    fullBleed: isFullBleed(productImageKey(base)),
   }));
   const related = productsInCategory(cat.slug).filter((p) => p.slug !== product.slug);
   const path = `/products/${cat.slug}/${product.slug}`;

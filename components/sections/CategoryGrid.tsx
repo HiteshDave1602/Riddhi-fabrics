@@ -23,6 +23,8 @@ export function CategoryGrid({ headingLevel = "h3" }: { headingLevel?: "h2" | "h
               alt={`${c.name} - Riddhi Fabrics, Vapi`}
               ratio="1/1"
               placeholderLabel={c.name}
+              frame={c.cardFrame ?? "offwhite"}
+              inset={!c.cardFrame}
               sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 128px"
               className="w-28 shrink-0 self-start sm:w-full"
             />

@@ -21,6 +21,12 @@ export interface Category {
   cardLine: string;
   /** Base filename of the card photo in /public/images/products (no extension) */
   cardImage: string;
+  /**
+   * Optional exact background colour of a square card photo (e.g. "#fefefe"). When set, the
+   * card's image frame uses this colour and the photo fills the frame with no inner padding,
+   * so photo and frame read as one surface.
+   */
+  cardFrame?: `#${string}`;
   h1: string;
   intro: string;
   seo: SeoMeta;

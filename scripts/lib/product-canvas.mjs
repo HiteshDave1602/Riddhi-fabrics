@@ -45,9 +45,12 @@ async function tryTrim(buf, opts) {
 /**
  * @param {Buffer} input  any image sharp reads (already cropped/cleaned by the caller)
  * @param {string} out    path of the .webp to write
- * @returns {Promise<"cut-out" | "photo" | "photo, whole">}
+ * @param {{ background?: "product" | "white" }} [opts]  "white" keeps a cut-out on pure #FFFFFF
+ *   instead of tinting it to #F6F9F5: for Allied Products, whose frames are white (SmartImage
+ *   frame="white"), so the canvas and the frame are one colour.
+ * @returns {Promise<"cut-out" | "cut-out, white" | "photo" | "photo, whole">}
  */
-export async function saveProductPhoto(input, out) {
+export async function saveProductPhoto(input, out, { background = "product" } = {}) {
   let flat = await sharp(input).rotate().flatten({ background: "#ffffff" }).removeAlpha().toBuffer();
   let isCutout = (await lightBorderShare(flat)) >= 0.85;
   if (!isCutout) {
@@ -79,10 +82,17 @@ export async function saveProductPhoto(input, out) {
   const { width, height } = await sharp(product).metadata();
   const left = Math.floor((CANVAS.width - width) / 2);
   const top = Math.floor((CANVAS.height - height) / 2);
-  await sharp(product)
-    .extend({ left, top, right: CANVAS.width - width - left, bottom: CANVAS.height - height - top, background: "#ffffff" })
-    .linear(TINT, [0, 0, 0])
-    .webp({ quality: QUALITY })
-    .toFile(out);
+  const canvas = sharp(product).extend({
+    left,
+    top,
+    right: CANVAS.width - width - left,
+    bottom: CANVAS.height - height - top,
+    background: "#ffffff",
+  });
+  if (background === "white") {
+    await canvas.webp({ quality: QUALITY }).toFile(out);
+    return "cut-out, white";
+  }
+  await canvas.linear(TINT, [0, 0, 0]).webp({ quality: QUALITY }).toFile(out);
   return "cut-out";
 }

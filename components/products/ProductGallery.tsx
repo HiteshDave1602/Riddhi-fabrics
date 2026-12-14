@@ -8,6 +8,8 @@ import { ImagePlaceholder } from "@/components/media/SmartImage";
 export interface GalleryImage {
   img: ManifestImage | null;
   alt: string;
+  /** Full photo with no plain background: drawn edge to edge, not padded (lib/images.ts) */
+  fullBleed?: boolean;
 }
 
 /**
@@ -29,7 +31,7 @@ export function ProductGallery({ images, label }: { images: GalleryImage[]; labe
             fill
             priority={active === 0}
             sizes="(min-width: 1024px) 600px, 100vw"
-            className="object-contain p-[6%]"
+            className={current.fullBleed ? "object-cover" : "object-contain p-[6%]"}
           />
         ) : (
           <ImagePlaceholder alt={current.alt} label={label} />
@@ -50,7 +52,7 @@ export function ProductGallery({ images, label }: { images: GalleryImage[]; labe
                 }`}
               >
                 {im.img ? (
-                  <Image src={im.img.src} alt="" fill sizes="120px" className="object-contain p-2" />
+                  <Image src={im.img.src} alt="" fill sizes="120px" className={im.fullBleed ? "object-cover" : "object-contain p-2"} />
                 ) : (
                   <ImagePlaceholder alt="" />
                 )}

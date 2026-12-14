@@ -14,7 +14,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How fast can you deliver?",
-    a: "Urgent orders can be delivered in as little as 2–3 days. Standard timelines depend on the product, fabric and quantity, and we'll confirm them with your quote.",
+    a: "Urgent orders can be delivered quickly. Standard timelines depend on the product, fabric and quantity, and we'll confirm them with your quote.",
   },
   {
     q: "Do you manufacture the fabric?",

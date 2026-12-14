@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getImage } from "@/lib/images";
+import { getImage, isFullBleed } from "@/lib/images";
 import { Icon } from "@/components/ui/Icon";
 import { WovenPattern } from "@/components/ui/WovenPattern";
 
@@ -21,6 +21,10 @@ const ratioClass: Record<Ratio, string> = {
  *
  * - fit="contain" for product photos (whole product visible on off-white)
  * - fit="cover" for factory photos
+ * - frame="white" for photos shot on pure white (Allied Products), so the frame blends in;
+ *   every other photo keeps the default off-white frame
+ * - frame="#rrggbb" + inset={false} for a photo whose background is exactly that colour and
+ *   already has the frame's shape (Allied Products category card): it fills the frame edge to edge
  */
 export function SmartImage({
   imageKey,
@@ -31,6 +35,8 @@ export function SmartImage({
   priority = false,
   className = "",
   placeholderLabel,
+  frame = "offwhite",
+  inset = true,
 }: {
   imageKey: string;
   alt: string;
@@ -42,14 +48,25 @@ export function SmartImage({
   className?: string;
   /** Small caption shown on the placeholder */
   placeholderLabel?: string;
+  /** Frame background behind a contained photo: a named surface or an exact hex colour */
+  frame?: "offwhite" | "white" | `#${string}`;
+  /** Padding around a contained photo; turn off when the photo already matches the frame */
+  inset?: boolean;
 }) {
   const img = getImage(imageKey);
   const auto = ratio === "auto";
+  // A full photo with no plain background always fills its frame (see lib/images.ts).
+  const bleed = isFullBleed(imageKey);
+  const frameHex = frame.startsWith("#") ? frame : undefined;
+  const frameClass = frameHex ? "" : frame === "white" ? "bg-white" : "bg-offwhite";
 
   return (
     <div
-      className={`relative overflow-hidden bg-offwhite ${auto ? (img ? "" : ratioClass["3/4"]) : ratioClass[ratio]} ${className}`}
-      style={auto && img ? { aspectRatio: `${img.width} / ${img.height}` } : undefined}
+      className={`relative overflow-hidden ${frameClass} ${auto ? (img ? "" : ratioClass["3/4"]) : ratioClass[ratio]} ${className}`}
+      style={{
+        ...(auto && img ? { aspectRatio: `${img.width} / ${img.height}` } : {}),
+        ...(frameHex ? { backgroundColor: frameHex } : {}),
+      }}
     >
       {img ? (
         <Image
@@ -59,7 +76,7 @@ export function SmartImage({
           sizes={sizes}
           priority={priority}
           loading={priority ? undefined : "lazy"}
-          className={fit === "contain" ? "object-contain p-[6%]" : "object-cover"}
+          className={fit === "contain" && !bleed ? `object-contain ${inset ? "p-[6%]" : ""}` : "object-cover"}
         />
       ) : (
         <ImagePlaceholder label={placeholderLabel} alt={alt} />

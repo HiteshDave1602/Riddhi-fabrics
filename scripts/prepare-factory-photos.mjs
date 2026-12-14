@@ -20,21 +20,26 @@ const OUT = "public/images/factory";
 const SLOTS = [
   { slot: "hero", file: "factory-16.jpeg", ratio: 16 / 9, fx: 0.5, fy: 0.5, width: 2400 }, // wide shot of the cutting floor
   { slot: "why-riddhi", file: "factory-08.jpeg", ratio: 1, fx: 0.5, fy: 0.5, width: 1400 }, // stitching close-up
-  { slot: "process-cutting", file: "factory-14.jpeg", ratio: 4 / 3, fx: 0.6, fy: 0.42, width: 1400 },
-  { slot: "process-stitching", file: "factory-10.jpeg", ratio: 4 / 3, fx: 0.48, fy: 0.5, width: 1400 },
+  { slot: "process-cutting-laser", file: "factory-17.jpg", ratio: 3 / 2, fx: 0.55, fy: 0.5, width: 1200 },
+  { slot: "process-stitching-seam", file: "factory-18.jpg", ratio: 3 / 2, fx: 0.45, fy: 0.5, width: 1200 },
   { slot: "gallery-1", file: "factory-01.jpg", ratio: 4 / 3, fx: 0.5, fy: 0.58, width: 1600 }, // unit building
   { slot: "gallery-2", file: "factory-03.jpeg", ratio: 4 / 3, fx: 0.5, fy: 0.45, width: 1000 },
   { slot: "gallery-3", file: "factory-05.jpeg", ratio: 4 / 3, fx: 0.5, fy: 0.3, width: 1000 },
   { slot: "gallery-4", file: "factory-12.jpeg", ratio: 4 / 3, fx: 0.45, fy: 0.45, width: 1000 },
   { slot: "gallery-5", file: "factory-15.jpeg", ratio: 4 / 3, fx: 0.5, fy: 0.42, width: 1000 },
-  { slot: "gallery-6", file: "factory-09.jpeg", ratio: 4 / 3, fx: 0.45, fy: 0.76, width: 1000 }, // cloth with stitched feed holes
-  { slot: "gallery-7", file: "factory-11.jpeg", ratio: 4 / 3, fx: 0.55, fy: 0.45, width: 1000 },
-  { slot: "gallery-8", file: "factory-13.jpeg", ratio: 8 / 3, fx: 0.5, fy: 0.45, width: 1800 }, // wide tile
+  { slot: "gallery-laser-cutting", file: "factory-17.jpg", ratio: 8 / 3, fx: 0.5, fy: 0.55, width: 1800 }, // wide tile
+  { slot: "gallery-cutting-table", file: "factory-13.jpeg", ratio: 8 / 3, fx: 0.5, fy: 0.45, width: 1800 }, // wide tile
 ];
+// When you swap a photo, give its slot a new name (and update lib/images.ts) so caches
+// can't keep showing the old picture under the old URL.
+
+// Optional: pass slot names to redo only those, e.g. `node scripts/prepare-factory-photos.mjs gallery-laser-cutting`
+const only = process.argv.slice(2);
 
 fs.mkdirSync(OUT, { recursive: true });
 
 for (const s of SLOTS) {
+  if (only.length && !only.includes(s.slot)) continue;
   const input = path.join(SRC, s.file);
   if (!fs.existsSync(input)) {
     console.warn(`skip ${s.slot}: ${input} not found`);

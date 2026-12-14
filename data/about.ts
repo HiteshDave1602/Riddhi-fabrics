@@ -61,15 +61,14 @@ export const about = {
   unit: {
     title: "Our Unit at GIDC Vapi",
     text: "Our facility at 4th Phase, GIDC Vapi, handles the cutting and stitching of filter media. Located in one of India's largest chemical clusters, we're close to the plants we serve, which is how we deliver urgent orders in days, not weeks.",
-    // Alt text for /public/images/factory/gallery-1 … gallery-8, in order (see scripts/prepare-factory-photos.mjs)
+    // Alt text for factorySlots.gallery in lib/images.ts, same order (see scripts/prepare-factory-photos.mjs)
     galleryAlt: [
       "Riddhi Fabrics unit building, 4th Phase, GIDC Vapi",
       "Filter bag being stitched at the Riddhi Fabrics unit, Vapi",
       "Industrial sewing machine stitching filter cloth at Riddhi Fabrics, Vapi",
       "Close-up of a filter bag seam being stitched at Riddhi Fabrics, Vapi",
       "Automated cutting machine cutting filter fabric at Riddhi Fabrics, Vapi",
-      "Filter cloth with stitched feed holes at Riddhi Fabrics, Vapi",
-      "Cutting head cutting filter fabric to size at Riddhi Fabrics, Vapi",
+      "Laser cutting machine cutting circular holes in filter cloth at Riddhi Fabrics, Vapi",
       "Filter fabric on the cutting table at the Riddhi Fabrics unit, GIDC Vapi",
     ],
   },

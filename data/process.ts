@@ -5,7 +5,7 @@ import type { SeoMeta } from "./types";
 export const processSeo: SeoMeta = {
   title: "Our Process | On-Site Filtration Consultation & Custom Filter Bags | Riddhi Fabrics",
   description:
-    "We visit your plant, study your process and recommend the right filter fabric and thickness, then cut and stitch it to fit. Urgent delivery in 2–3 days.",
+    "We visit your plant, study your process and recommend the right filter fabric and thickness, then cut and stitch it to fit. Urgent orders delivered quickly.",
 };
 
 export interface ProcessStep {
@@ -56,7 +56,7 @@ export const processPage = {
     {
       n: 5,
       title: "Delivery",
-      text: "Standard orders are delivered on schedule. **Urgent orders can be delivered in as little as 2–3 days.**",
+      text: "Standard orders are delivered on schedule. **Urgent orders can be delivered quickly.**",
     },
     {
       n: 6,
@@ -66,8 +66,8 @@ export const processPage = {
   ] satisfies ProcessStep[],
 
   photoAlt: {
-    cutting: "Filter fabric being cut to equipment size at Riddhi Fabrics, Vapi",
-    stitching: "Filter bag being stitched at Riddhi Fabrics, Vapi",
+    cutting: "Laser cutting machine cutting filter cloth to size at Riddhi Fabrics, Vapi",
+    stitching: "Filter bag seam being stitched on an industrial sewing machine at Riddhi Fabrics, Vapi",
   },
 
   highlight:

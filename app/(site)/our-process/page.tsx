@@ -50,7 +50,7 @@ export default function OurProcessPage() {
                   <SmartImage
                     imageKey={factorySlots.processCutting}
                     alt={processPage.photoAlt.cutting}
-                    ratio="4/3"
+                    ratio="3/2"
                     fit="cover"
                     placeholderLabel="Cutting"
                     sizes="(min-width: 640px) 380px, 100vw"
@@ -59,7 +59,7 @@ export default function OurProcessPage() {
                   <SmartImage
                     imageKey={factorySlots.processStitching}
                     alt={processPage.photoAlt.stitching}
-                    ratio="4/3"
+                    ratio="3/2"
                     fit="cover"
                     placeholderLabel="Stitching"
                     sizes="(min-width: 640px) 380px, 100vw"

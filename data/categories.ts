@@ -6,7 +6,7 @@ export const categories: Category[] = [
     slug: "filter-press-cloth",
     name: "Filter Press Cloth",
     cardLine: "Standard, butterfly and zero leakage cloth for every type of filter press",
-    cardImage: "14-filter-press-cloth",
+    cardImage: "14-filter-press-cloth-white",
     h1: "Filter Press Cloth",
     intro:
       "Filter press cloth made to your plate size, for clean filtration, good cake release and leak-free sealing. Available as standard cloth or butterfly cloth.",
@@ -20,21 +20,21 @@ export const categories: Category[] = [
     slug: "centrifuge-bags",
     name: "Centrifuge Bags",
     cardLine: "Top discharge, bottom discharge, bag-lifting and peeler types",
-    cardImage: "04-centrifuge-bags", // client photo labelled "Centrifuge bags"
+    cardImage: "04-centrifuge-bags-white", // client photo labelled "Centrifuge bags"
     h1: "Centrifuge Bags",
     intro:
       "Centrifuge filter bags made to your basket size, built to hold up under high-speed operation batch after batch.",
     seo: {
       title: "Centrifuge Filter Bag Manufacturer in Vapi, Gujarat | Riddhi Fabrics",
       description:
-        "Top discharge, bottom discharge, bag-lifting and peeler centrifuge bags made to your basket size, for chemical and pharma plants. Urgent orders in 2–3 days.",
+        "Top discharge, bottom discharge, bag-lifting and peeler centrifuge bags made to your basket size, for chemical and pharma plants. Urgent orders delivered quickly.",
     },
   },
   {
     slug: "liquid-filtration",
     name: "Liquid Filtration",
     cardLine: "Nutsche, candle, leaf, RVDF and liquid filter bags, plus sparkler pads",
-    cardImage: "01-nutsche-filter-bags",
+    cardImage: "liquid-filtration-white", // client photo sent in chat 2026-12-14 (Nutsche product keeps its own photo)
     h1: "Liquid Filtration",
     intro:
       "Filter bags, sleeves and pads for solid–liquid separation, each sized to your equipment and matched to your process.",
@@ -48,7 +48,7 @@ export const categories: Category[] = [
     slug: "dryer-mill-bags",
     name: "Dryer & Mill Bags",
     cardLine: "FBD, RVD, RCVD, jet mill and pulverizer bags",
-    cardImage: "05-fbd-bags",
+    cardImage: "dryer-mill-bags-white", // client photo sent in chat 2026-12-14 (FBD product keeps its own photo)
     h1: "Dryer & Mill Bags",
     intro:
       "Filter bags that keep fine powder inside your dryer or mill while letting air and vapour pass freely.",
@@ -62,7 +62,7 @@ export const categories: Category[] = [
     slug: "dust-collection",
     name: "Dust Collection",
     cardLine: "Dust collector, SFD, PTFE, glass fiber and membrane filter bags",
-    cardImage: "dust-collection", // client photo labelled "Dust collection"
+    cardImage: "dust-collection-white", // client photo sent in chat 2026-12-14 (was the PDF "Dust collection" photo)
     h1: "Dust Collection",
     intro:
       "Filter bags for bag houses and dust collectors, from everyday dust to high-temperature and chemically aggressive duty.",
@@ -76,7 +76,10 @@ export const categories: Category[] = [
     slug: "allied-products",
     name: "Allied Products",
     cardLine: "Cartridge filters, lint-free cloths, HDPE filter cloth and bolting cloth",
-    cardImage: "19-pp-woven-cartridge-filters-1",
+    // Client photo sent in chat 2026-12-14, made square by scripts/prepare-allied-card.mjs.
+    // cardFrame is the photo's own background colour, measured by that script.
+    cardImage: "allied-products-card-square",
+    cardFrame: "#fefefe",
     h1: "Allied Products",
     intro:
       "Along with our filter bags and cloth, we supply these related filtration and maintenance products, so you can source more from one trusted supplier.",

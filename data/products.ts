@@ -21,7 +21,7 @@ export const products: Product[] = [
     options: ["stitched edges", "feed holes and corner holes to your plate drawing", "all standard and custom plate sizes"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "Cotton", "PTFE", "PP Multifilament", "Monofilament", "Mono Multi"] },
     quoteItem: "plate size, number of plates and filter press make",
-    images: ["14-filter-press-cloth"],
+    images: ["14-filter-press-cloth-white"],
   },
   {
     slug: "butterfly-filter-press-cloth",
@@ -33,7 +33,7 @@ export const products: Product[] = [
     options: ["made to your plate size and neck diameter"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "PP Multifilament", "Monofilament", "Mono Multi"] },
     quoteItem: "plate size and centre feed hole diameter",
-    images: ["15-butterfly-filter-press-cloth"],
+    images: ["15-butterfly-filter-press-cloth-white"],
   },
   {
     slug: "zero-leakage-filter-press-cloth",
@@ -43,7 +43,7 @@ export const products: Product[] = [
       "Designed with a tight sealed border, our Zero Leakage Filter Press Cloths stop liquid and slurry drips during pressing. Made from strong Polypropylene, Polyester, and Nylon fabrics, they give cleaner output, prevent spills, and release cake easily. Custom-cut to your plate size, they're great for chemical, pharma, dye, pigment, and ETP plants.",
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon"] },
     quoteItem: "size and quantity",
-    images: ["zero-leakage-filter-press-cloth"],
+    images: ["zero-leakage-filter-press-cloth-white"],
   },
 
   /* ---------------- 5.2 Centrifuge Bags ---------------- */
@@ -61,7 +61,8 @@ export const products: Product[] = [
     ],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "PTFE", "Anti-static"] },
     quoteItem: "basket diameter and height",
-    images: ["25-top-discharge-centrifuge-bags-1", "26-top-discharge-centrifuge-bags-2", "04-centrifuge-bags"],
+    // 26 (a second top discharge photo) was never supplied; add it back here when it arrives.
+    images: ["25-top-discharge-centrifuge-bags-fill", "04-centrifuge-bags-white"],
     keyPage: {
       seo: {
         title: "Top Discharge Centrifuge Bags | Custom Size | Riddhi Fabrics Vapi",
@@ -80,7 +81,7 @@ export const products: Product[] = [
     options: ["made to your basket diameter, height and bottom opening", "anti-static fabric for solvent duty"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "PTFE", "Anti-static"] },
     quoteItem: "basket diameter, height and bottom opening size",
-    images: ["27-bottom-discharge-centrifuge-bags"],
+    images: ["27-bottom-discharge-centrifuge-bags-white"], // client photo (sent in chat 2026-12-14)
     keyPage: {
       seo: {
         title: "Bottom Discharge Centrifuge Bags | Custom Size | Riddhi Fabrics Vapi",
@@ -99,8 +100,8 @@ export const products: Product[] = [
     options: ["made to your basket size", "reinforced lifting loops and fittings"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "Anti-static"] },
     quoteItem: "basket diameter and height, and lifting arrangement",
-    // No photo supplied – licensed stock photo to be sourced (brief §13.1)
-    images: ["30-bag-lifting-centrifuge-bags"],
+    // Client photo sent in chat 2026-12-14 (replaced the low-resolution PDF photo)
+    images: ["30-bag-lifting-centrifuge-bags-white"],
   },
   {
     slug: "peeler",
@@ -112,7 +113,7 @@ export const products: Product[] = [
     options: ["made to your basket diameter and width"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "PTFE"] },
     quoteItem: "basket diameter and width, and centrifuge make",
-    images: ["21-peeler-centrifuge-bags"], // client photo (sent in chat)
+    images: ["21-peeler-centrifuge-bags-white"], // client photo (sent in chat 2026-12-14)
     keyPage: {
       seo: {
         title: "Peeler Centrifuge Bags & Cloth | Riddhi Fabrics Vapi",
@@ -133,7 +134,7 @@ export const products: Product[] = [
     options: ["made to your vessel diameter and fitting arrangement"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "PTFE"] },
     quoteItem: "vessel diameter and fitting arrangement (a photo or drawing helps)",
-    images: ["01-nutsche-filter-bags"],
+    images: ["01-nutsche-filter-bags-white"], // client photo (sent in chat 2026-12-14; same photo as the Liquid Filtration card)
     keyPage: {
       seo: {
         title: "Nutsche Filter Bags & ANFD Filter Cloth Manufacturer | Riddhi Fabrics Vapi",
@@ -152,7 +153,7 @@ export const products: Product[] = [
     options: ["made to your candle length and diameter"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "PTFE"] },
     quoteItem: "candle length and diameter, and number of candles",
-    images: ["17-candle-filter-bags", "18-candle-filter-bags"], // 17 = client photo; 18 REPLACE in brief
+    images: ["17-candle-filter-bags-white", "18-candle-filter-bags"], // 17 = client photo (sent in chat 2026-12-14); 18 REPLACE in brief
   },
   {
     slug: "leaf-filter-bags",
@@ -163,7 +164,7 @@ export const products: Product[] = [
     options: ["made to your leaf dimensions"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon", "Cotton"] },
     quoteItem: "leaf dimensions and number of leaves",
-    images: ["16-leaf-filter-bags"],
+    images: ["16-leaf-filter-bags-white"], // client photo (sent in chat 2026-12-14)
   },
   {
     slug: "rvdf-bags",
@@ -175,7 +176,7 @@ export const products: Product[] = [
     options: ["made to your drum diameter and width"],
     materials: { label: "Fabric options", items: ["PP", "Polyester", "Nylon"] },
     quoteItem: "drum diameter and width",
-    images: ["10-rvdf-bags"],
+    images: ["10-rvdf-bags-fill"],
   },
   {
     slug: "pp-nylon-filter-bags",
@@ -212,7 +213,7 @@ export const products: Product[] = [
     options: ["made to your dryer's size", "single and multi-finger designs", "anti-static fabric"],
     materials: { label: "Fabric options", items: ["Polyester", "Nylon", "PP", "Anti-static"] },
     quoteItem: "dryer model/capacity and bag dimensions",
-    images: ["05-fbd-bags"],
+    images: ["05-fbd-bags-new"], // client photo (sent in chat 2026-12-14)
     keyPage: {
       seo: {
         title: "FBD Bags | Fluid Bed Dryer Filter Bag Manufacturer | Riddhi Fabrics Vapi",
@@ -231,7 +232,7 @@ export const products: Product[] = [
     options: ["made to your dryer's filter size"],
     materials: { label: "Fabric options", items: ["Polyester", "PP", "PTFE"] },
     quoteItem: "dryer capacity and filter bag dimensions",
-    images: ["24-rvd-filter-bags"],
+    images: ["24-rvd-filter-bags-white"], // client photo (sent in chat 2026-12-14)
   },
   {
     slug: "rcvd-filter-bags",
@@ -243,7 +244,7 @@ export const products: Product[] = [
     options: ["made to your dryer's filter size"],
     materials: { label: "Fabric options", items: ["Polyester", "PP", "PTFE"] },
     quoteItem: "dryer capacity and filter bag dimensions",
-    images: ["23-rcvd-filter-bags"],
+    images: ["23-rcvd-filter-bags-white"], // client photo (sent in chat 2026-12-14)
   },
   {
     slug: "jet-mill-filter-bags",
@@ -254,7 +255,7 @@ export const products: Product[] = [
     options: ["made to your mill's bag size"],
     materials: { label: "Fabric options", items: ["Polyester", "PP"] },
     quoteItem: "mill model and bag dimensions",
-    images: ["22-jet-mill-filter-bags"],
+    images: ["22-jet-mill-filter-bags-white"], // client photo (sent in chat 2026-12-14)
   },
   {
     slug: "pulverizer-balloon-filter-bags",
@@ -266,7 +267,7 @@ export const products: Product[] = [
     options: ["made to your pulverizer's outlet size"],
     materials: { label: "Fabric options", items: ["Polyester", "Cotton", "PP"] },
     quoteItem: "pulverizer model and outlet size",
-    images: ["09-pulverizer-balloon-filter-bags"], // client photo (products image PDF)
+    images: ["09-pulverizer-balloon-filter-bags-white"], // client photo (sent in chat 2026-12-14)
   },
 
   /* ---------------- 5.5 Dust Collection ---------------- */
@@ -280,7 +281,7 @@ export const products: Product[] = [
     options: ["made to your cage diameter and length", "snap-band, ring and other top fittings"],
     materials: { label: "Fabric options", items: ["Polyester", "PP", "PTFE", "Glass Fiber", "Anti-static"] },
     quoteItem: "bag diameter and length, top fitting type and operating temperature",
-    images: ["06-dust-collector-bags"], // client photo (products image PDF)
+    images: ["06-dust-collector-bags-white"], // client photo (sent in chat 2026-12-14)
     keyPage: {
       seo: {
         title: "Dust Collector Bags Manufacturer in Vapi | Bag Filters | Riddhi Fabrics",
@@ -310,7 +311,7 @@ export const products: Product[] = [
     options: ["made to your bag size and fitting"],
     materials: { label: "Fabric options", items: ["PTFE", "PTFE-coated"] },
     quoteItem: "bag dimensions, operating temperature and gas/process chemistry",
-    images: ["07-ptfe-filter-bags"],
+    images: ["07-ptfe-filter-bags-white"], // client photo (sent in chat 2026-12-14)
     keyPage: {
       seo: {
         title: "PTFE (Teflon) Filter Bags | High-Temperature & Chemical Duty | Riddhi Fabrics",
@@ -327,7 +328,7 @@ export const products: Product[] = [
     options: ["made to your bag size and fitting"],
     materials: { label: "Fabric options", items: ["Glass Fiber (with PTFE treatment where required)"] },
     quoteItem: "bag dimensions and operating temperature",
-    images: ["08-glass-fiber-filter-bags"],
+    images: ["08-glass-fiber-filter-bags-fill"],
   },
   {
     slug: "membrane-filter-bags",
@@ -339,7 +340,7 @@ export const products: Product[] = [
     options: ["made to your bag size and fitting"],
     materials: { label: "Fabric options", items: ["Polyester or Glass Fiber base with PTFE membrane"] },
     quoteItem: "bag dimensions, operating temperature and dust type",
-    images: ["28-membrane-filter-bags"],
+    images: ["28-membrane-filter-bags-cutout"],
   },
 
   /* ---------------- 5.6 Allied Products ---------------- */
@@ -351,7 +352,7 @@ export const products: Product[] = [
     usedIn: "cartridge housings in chemical, water treatment, pharmaceutical and food processes",
     options: ["standard lengths and micron ratings"],
     quoteItem: "cartridge length, end cap type and micron rating",
-    images: ["12-pp-pleated-cartridge-filters"], // REPLACE in brief
+    images: ["12-pp-pleated-cartridge-filters"], // white studio shot, scripts/process-allied-images.py
   },
   {
     slug: "pp-woven-cartridge-filters",
@@ -361,7 +362,8 @@ export const products: Product[] = [
     usedIn: "pre-filtration of water and process liquids",
     options: ["standard lengths and micron ratings"],
     quoteItem: "cartridge length and micron rating",
-    images: ["19-pp-woven-cartridge-filters-1", "20-pp-woven-cartridge-filters-2"],
+    // 20 (whole cartridges on white) first: 19 is on a purple backdrop with the cartridge cut off.
+    images: ["20-pp-woven-cartridge-filters-2-white", "19-pp-woven-cartridge-filters-1"],
   },
   {
     slug: "lint-free-cloths",
@@ -370,7 +372,7 @@ export const products: Product[] = [
     description: "Strong, reusable cloths for cleaning machines and surfaces without leaving fibres behind.",
     usedIn: "equipment cleaning and maintenance in pharmaceutical, chemical and food plants",
     quoteItem: "size and quantity",
-    images: ["13-lint-free-cloths"],
+    images: ["13-lint-free-cloths-white"],
   },
   {
     slug: "hdpe-filter-cloth",
@@ -380,7 +382,7 @@ export const products: Product[] = [
       "Woven from strong high-density polyethylene yarn, our HDPE Filter Cloth separates solids from liquids cleanly with uniform mesh openings and steady flow rates. Best suited for filtering crystalline materials, its smooth surface releases crystals easily without clogging, while resisting acids, alkalis, and tearing. Available in rolls or custom-cut sizes across various mesh ratings, it's ideal for fertilizer, chemical, sugar, salt, and water treatment plants.",
     materials: { label: "Fabric options", items: ["HDPE"] },
     quoteItem: "size and quantity",
-    images: ["hdpe-filter-cloth"],
+    images: ["hdpe-filter-cloth-fill"],
   },
   {
     slug: "bolting-cloth",
@@ -390,7 +392,7 @@ export const products: Product[] = [
       "Woven with uniform, precise mesh openings, our Bolting Cloth separates powders and liquids cleanly by exact particle size. Made from strong, flexible Nylon and Polyester monofilament yarns, it resists wear, moisture, and stretching during high-speed sifting and straining. Available in rolls or custom-cut sizes across wide micron and mesh counts, it's ideal for adhesive, flour milling, pharmaceutical, chemical, paint, and food processing plants.",
     materials: { label: "Fabric options", items: ["Nylon", "Polyester"] },
     quoteItem: "size and quantity",
-    images: ["bolting-cloth"],
+    images: ["bolting-cloth-white"],
   },
 ];
 

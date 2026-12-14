@@ -45,3 +45,8 @@ next-env.d.ts
 
 # raw source files (logo, original photos); processed copies go in /public
 /_source/
+
+# Allied photo pipeline (scripts/process-allied-images.py): venv, found originals, work files
+/.venv-images/
+/raw-images/
+/processed-images/

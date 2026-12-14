@@ -25,6 +25,7 @@ export function ProductSection({ product, priority = false }: { product: Product
             ratio="4/3"
             placeholderLabel={product.name}
             priority={priority}
+            frame={product.category === "allied-products" ? "white" : "offwhite"}
             sizes="(min-width: 1024px) 460px, (min-width: 768px) 40vw, 100vw"
             className="rounded-[var(--radius-card)] border border-line"
           />

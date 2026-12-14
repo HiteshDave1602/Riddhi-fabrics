@@ -19,13 +19,38 @@ export function getImage(key: string): ManifestImage | undefined {
 export const productImageKey = (baseName: string) => `products/${baseName}`;
 
 /**
+ * Product photos that are full photos with no plain background (the subject runs off every
+ * edge), so they can't sit inside a padded frame without showing a box. These are drawn edge to
+ * edge (object-cover, no padding) in every frame. Each one is made at exactly 4:3, so it fills a
+ * 4:3 frame uncropped; square thumbnails trim only the sides.
+ */
+const fullBleedImages = new Set<string>([
+  "products/25-top-discharge-centrifuge-bags-fill",
+  "products/10-rvdf-bags-fill",
+  "products/08-glass-fiber-filter-bags-fill",
+  "products/hdpe-filter-cloth-fill",
+]);
+
+export const isFullBleed = (key: string) => fullBleedImages.has(key.toLowerCase());
+
+/**
  * Named slots for factory photos (brief §13.2). Drop a file named after the slot
  * into /public/images/factory (e.g. hero.jpg) and it replaces the placeholder.
  */
 export const factorySlots = {
   hero: "factory/hero",
   why: "factory/why-riddhi",
-  processCutting: "factory/process-cutting",
-  processStitching: "factory/process-stitching",
-  gallery: Array.from({ length: 8 }, (_, i) => `factory/gallery-${i + 1}`),
+  processCutting: "factory/process-cutting-laser",
+  processStitching: "factory/process-stitching-seam",
+  // About gallery, in display order. A replaced photo gets a NEW file name (not the old
+  // one), so browser and next/image caches can't keep serving the previous picture.
+  gallery: [
+    "factory/gallery-1",
+    "factory/gallery-2",
+    "factory/gallery-3",
+    "factory/gallery-4",
+    "factory/gallery-5",
+    "factory/gallery-laser-cutting",
+    "factory/gallery-cutting-table",
+  ],
 } as const;

@@ -25,21 +25,28 @@ const OUT = "public/images/products";
 
 const PHOTOS = [
   // Rounded screenshot frame on white: cut inside the corners.
-  { name: "01-nutsche-filter-bags", file: "image1.png", crop: { left: 73, top: 29, width: 834, height: 689 } },
+  // 01 (Nutsche) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
   // Card border on the right and bottom: cut it off, then trim the white margin.
-  { name: "05-fbd-bags", file: "image5.png", crop: { left: 0, top: 0, width: 650, height: 452 }, trim: true },
-  { name: "08-glass-fiber-filter-bags", file: "image8.png" },
-  { name: "10-rvdf-bags", file: "image10.png" },
+  // 05 (FBD) now comes from the client's photo sent in chat: prepare-client-product-photos.mjs (2026-12-14)
+  // A 500×302 shelf photo: the bags run off both sides and there is no plain background, so it
+  // is cut to 4:3 (about 10% off each side) and drawn edge to edge (lib/images.ts → fullBleedImages).
+  { name: "08-glass-fiber-filter-bags-fill", file: "image8.png", crop: { left: 48, top: 0, width: 403, height: 302 } },
+  // A 500×281 video still with the machine cut off on every side and no plain background, so it
+  // is cut to 4:3 around the drum (losing 12% of the width at the left and 13% at the right) and
+  // drawn edge to edge (lib/images.ts → fullBleedImages), like the Top Discharge photo (2026-12-14).
+  { name: "10-rvdf-bags-fill", file: "image10.png", crop: { left: 40, top: 0, width: 375, height: 281 } },
   { name: "11-sparkler-filter-pads-1", file: "image11.jpg" },
-  { name: "16-leaf-filter-bags", file: "image16.jpeg" },
+  // 16 (Leaf) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
   { name: "19-pp-woven-cartridge-filters-1", file: "image19.jpeg" },
-  { name: "20-pp-woven-cartridge-filters-2", file: "image20.jpg" },
-  { name: "22-jet-mill-filter-bags", file: "image22.png" },
-  { name: "23-rcvd-filter-bags", file: "image23.jpeg" },
-  { name: "24-rvd-filter-bags", file: "image24.png" },
-  { name: "27-bottom-discharge-centrifuge-bags", file: "image27.jpeg" },
-  // Light-grey page bars either side of the photo panel: keep the panel only.
-  { name: "28-membrane-filter-bags", file: "image28.png", crop: { left: 150, top: 0, width: 460, height: 460 } },
+  // Whole cartridges on white: shown first for PP Woven, on pure white to match the Allied frame.
+  { name: "20-pp-woven-cartridge-filters-2-white", file: "image20.jpg", background: "white" },
+  // 22 (Jet Mill) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
+  // 23 (RCVD) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
+  // 24 (RVD) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
+  // 27 (Bottom Discharge) now comes from the client's white studio shot: prepare-client-product-photos.mjs (2026-12-14)
+  // The bag is cut out of its blue-grey wall (scripts/remove-background.py → image28-cutout.png),
+  // so it sits on the product background with no inner box (2026-12-14).
+  { name: "28-membrane-filter-bags-cutout", file: "image28-cutout.png" },
 ];
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -54,6 +61,6 @@ for (const p of PHOTOS) {
   if (p.crop) buf = await sharp(buf).extract(p.crop).toBuffer();
   if (p.trim) buf = await sharp(buf).trim({ background: "#ffffff", threshold: 12 }).toBuffer();
   const out = path.join(OUT, `${p.name}.webp`);
-  const kind = await saveProductPhoto(buf, out);
+  const kind = await saveProductPhoto(buf, out, { background: p.background });
   console.log(`${p.name}.webp  ← ${p.file}  (${kind}, ${(fs.statSync(out).size / 1024).toFixed(0)} KB)`);
 }

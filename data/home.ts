@@ -5,13 +5,13 @@ import type { IconName, SeoMeta } from "./types";
 export const homeSeo: SeoMeta = {
   title: "Filter Bag & Filter Cloth Manufacturer in Vapi, Gujarat | Riddhi Fabrics",
   description:
-    "Custom filter press cloth, centrifuge bags, Nutsche bags, FBD bags and dust collector bags, made in Vapi since 1985. No minimum order. Urgent delivery in 2–3 days.",
+    "Custom filter press cloth, centrifuge bags, Nutsche bags, FBD bags and dust collector bags, made in Vapi since 1985. No minimum order. Urgent orders delivered quickly.",
 };
 
 export const hero = {
   eyebrow: "INDUSTRIAL FILTRATION SOLUTIONS · GIDC VAPI · SINCE 1985",
   h1: "Filter Fabrics Made for Your Process. Delivered at Speed.",
-  sub: "Custom filter bags and filter cloth for chemical, pharma and effluent treatment plants, backed by 41 years of filtration experience. No minimum order. Urgent orders delivered in as little as 2–3 days.",
+  sub: "Custom filter bags and filter cloth for chemical, pharma and effluent treatment plants, backed by 41 years of filtration experience. No minimum order. Urgent orders delivered quickly.",
   imageAlt: "Filter fabric on the cutting floor at the Riddhi Fabrics unit, GIDC Vapi",
 };
 
@@ -19,7 +19,7 @@ export const hero = {
 export const usps: { icon: IconName; title: string; text: string }[] = [
   {
     icon: "clock",
-    title: "Urgent orders in 2–3 days",
+    title: "Urgent Orders Delivered Quickly",
     text: "We're based in Vapi and know the market, so we move fast when your plant can't wait.",
   },
   { icon: "box", title: "No minimum order", text: "One bag or a full set, we make it." },
@@ -59,7 +59,7 @@ export const processStrip = {
       title: "We make it to fit",
       text: "Raw fabric is cut and stitched at our Vapi unit to your exact equipment size.",
     },
-    { n: "04", title: "We deliver, fast", text: "On-time delivery, with urgent orders in as little as 2–3 days." },
+    { n: "04", title: "We deliver, fast", text: "On-time delivery, with urgent orders delivered quickly." },
   ],
   button: { label: "See Our Process", href: "/our-process" },
 };
@@ -81,7 +81,7 @@ export const whyRiddhi = {
   points: [
     {
       lead: "Speed you can count on.",
-      text: "With 41 years in Vapi's market, we know where to source and how to deliver. Urgent orders in as little as 2–3 days.",
+      text: "With 41 years in Vapi's market, we know where to source and how to deliver. Urgent orders delivered quickly.",
     },
     { lead: "No minimum order quantity.", text: "Need one replacement bag for a breakdown? We'll make it." },
     {
@@ -103,6 +103,6 @@ export const whyRiddhi = {
 export const numbers = [
   { value: "1985", label: "Founded" },
   { value: "25", label: "Team members" },
-  { value: "2–3 days", label: "Urgent order delivery" },
+  { value: "Fast", label: "Urgent order delivery" },
   { value: "0", label: "Minimum order quantity" },
 ];
