@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createTransport, type Transporter } from "nodemailer";
+import { Resend } from "resend";
 import { productLabel, rfq } from "@/data/contact";
 import { site } from "@/data/site";
 import { EMAIL_MAX_LENGTH, isValidEmail } from "@/lib/email-validation";
@@ -8,19 +8,19 @@ import { adminEmail, customerEmail, multiLine, oneLine, type RfqEnquiry } from "
 
 /**
  * RFQ form endpoint (brief §8.2). It sends two emails per submission through
- * the company's own SMTP mailbox (Nodemailer, no third-party email service):
+ * Resend (https://resend.com), both From = MAIL_FROM:
  *
  *   1. Admin email     → MAIL_TO, Reply-To = customer, full details and attachment
- *   2. Customer reply  → customer, From/Reply-To = info@riddhifabrics.com, summary only
+ *   2. Customer reply  → customer, Reply-To = info@riddhifabrics.com, summary only
  *
  * The admin email is sent first. If it fails, the visitor gets an error with
  * the phone/WhatsApp fallback. If only the auto-reply fails, the visitor still
  * gets success and the error is logged.
  *
  * Env (see .env.example and the README):
- *   SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, MAIL_TO
+ *   RESEND_API_KEY, MAIL_FROM, MAIL_TO
  *
- * Without SMTP settings in development, both emails are printed to the terminal instead.
+ * Without RESEND_API_KEY in development, both emails are printed to the terminal instead.
  */
 
 const MAX_FILE_BYTES = rfq.upload.maxSendBytes;
@@ -75,34 +75,23 @@ function clientIp(request: Request) {
   );
 }
 
-/* ── SMTP ────────────────────────────────────────────────────────────── */
+/* ── Resend ──────────────────────────────────────────────────────────── */
 
-let transporter: Transporter | null = null;
+/** Give up on a Resend request after this long, so the visitor is never left waiting. */
+const SEND_TIMEOUT_MS = 20_000;
 
-function getTransporter() {
-  const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  if (!host || !user || !pass) return null;
+let client: Resend | null = null;
 
-  if (!transporter) {
-    const port = Number(process.env.SMTP_PORT) || 465;
-    const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465;
-    if (user.toLowerCase() !== site.email.toLowerCase()) {
-      console.warn(`RFQ: SMTP_USER (${user}) is not ${site.email}; the server may reject mail sent "From" ${site.email}.`);
+function getResend(apiKey: string) {
+  if (!client) {
+    try {
+      client = new Resend(apiKey);
+    } catch {
+      // The thrown error can contain the key itself (invalid header value), so it is never logged.
+      console.error("RFQ: RESEND_API_KEY is not a valid key (check for stray spaces, quotes or line breaks)");
     }
-    transporter = createTransport({
-      host,
-      port,
-      secure, // true = TLS from the start (465); false = STARTTLS (587)
-      requireTLS: !secure, // never send credentials over a plain connection
-      auth: { user, pass },
-      connectionTimeout: 10_000,
-      greetingTimeout: 10_000,
-      socketTimeout: 20_000,
-    });
   }
-  return transporter;
+  return client;
 }
 
 /* ── Handler ─────────────────────────────────────────────────────────── */
@@ -161,43 +150,54 @@ export async function POST(request: Request) {
   const enquiry: RfqEnquiry = { ...raw, product, attachmentInfo };
   const admin = adminEmail(enquiry);
   const reply = customerEmail(enquiry);
-  const mailTo = process.env.MAIL_TO || site.email;
+  const mailTo = (process.env.MAIL_TO || site.email)
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
+  const mailFrom = process.env.MAIL_FROM?.trim();
+  const apiKey = process.env.RESEND_API_KEY?.trim();
 
-  const smtp = getTransporter();
-  if (!smtp) {
-    if (process.env.NODE_ENV !== "production") {
-      console.log(
-        `\n[RFQ – dev mode, SMTP not configured]\n` +
-          `── Admin email → ${mailTo} (Reply-To: ${enquiry.email})\nSubject: ${admin.subject}\n${admin.text}\n\n` +
-          `── Customer email → ${enquiry.email}\nSubject: ${reply.subject}\n${reply.text}\n`,
-      );
-      return NextResponse.json({ ok: true, dev: true });
-    }
-    console.error("RFQ: SMTP_HOST / SMTP_USER / SMTP_PASS are not set");
+  if (!apiKey && process.env.NODE_ENV !== "production") {
+    console.log(
+      `\n[RFQ – dev mode, RESEND_API_KEY not set]\n` +
+        `── Admin email → ${mailTo.join(", ")} (Reply-To: ${enquiry.email})\nSubject: ${admin.subject}\n${admin.text}\n\n` +
+        `── Customer email → ${enquiry.email}\nSubject: ${reply.subject}\n${reply.text}\n`,
+    );
+    return NextResponse.json({ ok: true, dev: true });
+  }
+  if (!apiKey || !mailFrom) {
+    const missing = [!apiKey && "RESEND_API_KEY", !mailFrom && "MAIL_FROM"].filter(Boolean).join(" and ");
+    console.error(`RFQ: cannot send email, missing environment variable: ${missing}`);
     return fail(MSG.sendFailed, 503);
   }
+  const resend = getResend(apiKey);
+  if (!resend) return fail(MSG.sendFailed, 503);
+
+  // Resend does not throw on a failed send (including timeouts); it returns { data, error }.
 
   // 1. Admin email: must succeed.
-  try {
-    await smtp.sendMail({
-      from: { name: "Riddhi Fabrics Website", address: site.email },
+  const { error: adminError } = await resend.emails.send(
+    {
+      from: mailFrom,
       to: mailTo,
-      replyTo: { name: enquiry.name, address: enquiry.email },
+      replyTo: enquiry.email,
       subject: admin.subject,
       text: admin.text,
       html: admin.html,
       ...(attachment ? { attachments: [attachment] } : {}),
-    });
-  } catch (err) {
-    console.error("RFQ: admin email failed", err);
+    },
+    { signal: AbortSignal.timeout(SEND_TIMEOUT_MS) },
+  );
+  if (adminError) {
+    console.error(`RFQ: admin email failed: ${adminError.message}`);
     return fail(MSG.sendFailed, 502);
   }
 
   // 2. Customer auto-reply: best effort. The enquiry has already reached us.
-  try {
-    await smtp.sendMail({
-      from: { name: "Riddhi Fabrics", address: site.email },
-      to: { name: enquiry.name, address: enquiry.email },
+  const { error: replyError } = await resend.emails.send(
+    {
+      from: mailFrom,
+      to: enquiry.email,
       replyTo: site.email,
       subject: reply.subject,
       text: reply.text,
@@ -207,9 +207,11 @@ export async function POST(request: Request) {
         "Auto-Submitted": "auto-replied",
         "X-Auto-Response-Suppress": "All",
       },
-    });
-  } catch (err) {
-    console.error(`RFQ: customer auto-reply to ${enquiry.email} failed (admin email was sent)`, err);
+    },
+    { signal: AbortSignal.timeout(SEND_TIMEOUT_MS) },
+  );
+  if (replyError) {
+    console.error(`RFQ: customer auto-reply to ${enquiry.email} failed (admin email was sent): ${replyError.message}`);
   }
 
   return NextResponse.json({ ok: true });
